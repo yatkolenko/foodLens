@@ -1,0 +1,21 @@
+# Local secrets/config
+FoodLens/AppConfig.env
+*.env
+
+# Local Codex working instructions
+.codex.local.md
+
+# macOS
+.DS_Store
+
+# Xcode user-specific state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Build products
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
