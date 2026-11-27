@@ -12,11 +12,11 @@ struct ProgressStatsView: View {
         var title: String {
             switch self {
             case .week:
-                return "Неделя"
+                return L10n.string("Неделя")
             case .month:
-                return "Месяц"
+                return L10n.string("Месяц")
             case .all:
-                return "Весь период"
+                return L10n.string("Весь период")
             }
         }
     }
@@ -30,18 +30,18 @@ struct ProgressStatsView: View {
         var title: String {
             switch self {
             case .calories:
-                return "Калории"
+                return L10n.string("Калории")
             case .protein:
-                return "Белок"
+                return L10n.string("Белок")
             }
         }
 
         var unit: String {
             switch self {
             case .calories:
-                return "ккал"
+                return L10n.string("ккал")
             case .protein:
-                return "г"
+                return L10n.string("г")
             }
         }
     }
@@ -107,17 +107,17 @@ struct ProgressStatsView: View {
 
                     CardView {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Добавить вес")
+                            Text(L10n.string("Добавить вес"))
                                 .font(.headline)
                             HStack {
                                 FloatingLabelTextField(
-                                    title: "Вес (кг)",
+                                    title: L10n.string("Вес (кг)"),
                                     text: $weightInput,
                                     keyboardType: .decimalPad,
                                     textInputAutocapitalization: .never,
                                     autocorrectionDisabled: true
                                 )
-                                Button("Сохранить") {
+                                Button(L10n.string("Сохранить")) {
                                     let v = Double(weightInput.replacingOccurrences(of: ",", with: "."))
                                     if let v, v > 30, v < 300 {
                                         store.addWeightLog(weightKg: v)
@@ -135,35 +135,38 @@ struct ProgressStatsView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(DesignTokens.background)
-            .navigationTitle("Прогресс")
+            .navigationTitle(L10n.string("Прогресс"))
+            .onChange(of: L10n.language) { _, _ in
+                adviceErrorMessage = nil
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(role: .destructive) {
                         showResetConfirm = true
                     } label: {
-                        Text("Сброс")
+                        Text(L10n.string("Сброс"))
                     }
                 }
             }
-            .confirmationDialog("Удалить все данные и начать заново?", isPresented: $showResetConfirm, titleVisibility: .visible) {
-                Button("Сбросить", role: .destructive) {
+            .confirmationDialog(L10n.string("Удалить все данные и начать заново?"), isPresented: $showResetConfirm, titleVisibility: .visible) {
+                Button(L10n.string("Сбросить"), role: .destructive) {
                     store.resetAllUserData()
                 }
-                Button("Отмена", role: .cancel) {}
+                Button(L10n.string("Отмена"), role: .cancel) {}
             }
             .confirmationDialog(
-                "Удалить запись веса?",
+                L10n.string("Удалить запись веса?"),
                 isPresented: $showDeleteWeightConfirm,
                 titleVisibility: .visible,
                 presenting: selectedWeightLog
             ) { log in
-                Button("Удалить", role: .destructive) {
+                Button(L10n.string("Удалить"), role: .destructive) {
                     store.deleteWeightLog(id: log.id)
                     selectedWeightLog = nil
                 }
-                Button("Отмена", role: .cancel) {}
+                Button(L10n.string("Отмена"), role: .cancel) {}
             } message: { log in
-                Text("Запись \(formattedWeightValue(log.weightKg)) кг от \(shortDate(log.date)) будет удалена из истории веса.")
+                Text(L10n.string("Запись %@ кг от %@ будет удалена из истории веса.", "\(formattedWeightValue(log.weightKg))", "\(shortDate(log.date))"))
             }
         }
     }
@@ -177,9 +180,9 @@ struct ProgressStatsView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("День питания")
+                        Text(L10n.string("День питания"))
                             .font(.headline)
-                        Text("\(dayEntries.count) записей")
+                        Text(L10n.string("%@ записей", "\(dayEntries.count)"))
                             .font(.caption)
                             .foregroundStyle(DesignTokens.textSecondary)
                     }
@@ -187,28 +190,28 @@ struct ProgressStatsView: View {
                     Spacer()
 
                     DatePicker(
-                        "Дата",
+                        L10n.string("Дата"),
                         selection: selectedAdviceDayBinding,
                         in: ...Date(),
                         displayedComponents: .date
                     )
                     .labelsHidden()
-                    .environment(\.locale, Locale(identifier: "ru_RU"))
+                    .environment(\.locale, L10n.locale)
                 }
 
                 VStack(spacing: 10) {
                     dailyMetricRow(
-                        title: "Калории",
+                        title: L10n.string("Калории"),
                         used: totals.kcal,
                         target: profile.targetCaloriesKcalPerDay,
-                        unit: "ккал",
+                        unit: L10n.string("ккал"),
                         isCalories: true
                     )
 
                     HStack(spacing: 10) {
-                        compactMacroTile(title: "Белок", used: totals.protein, target: profile.targetProteinGPerDay)
-                        compactMacroTile(title: "Углеводы", used: totals.carbs, target: profile.targetCarbsGPerDay)
-                        compactMacroTile(title: "Жиры", used: totals.fat, target: profile.targetFatGPerDay)
+                        compactMacroTile(title: L10n.string("Белок"), used: totals.protein, target: profile.targetProteinGPerDay)
+                        compactMacroTile(title: L10n.string("Углеводы"), used: totals.carbs, target: profile.targetCarbsGPerDay)
+                        compactMacroTile(title: L10n.string("Жиры"), used: totals.fat, target: profile.targetFatGPerDay)
                     }
                 }
 
@@ -217,7 +220,7 @@ struct ProgressStatsView: View {
                 if let advice {
                     adviceView(advice)
                 } else {
-                    Text("Совет для этой даты ещё не создан.")
+                    Text(L10n.string("Совет для этой даты ещё не создан."))
                         .font(.footnote)
                         .foregroundStyle(DesignTokens.textSecondary)
                 }
@@ -235,7 +238,7 @@ struct ProgressStatsView: View {
                         ProgressView()
                             .frame(maxWidth: .infinity)
                     } else {
-                        Label(advice == nil ? "Анализ дня" : "Пересчитать совет", systemImage: "sparkles")
+                        Label(advice == nil ? L10n.string("Анализ дня") : L10n.string("Пересчитать совет"), systemImage: "sparkles")
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -266,7 +269,7 @@ struct ProgressStatsView: View {
                 Text("\(formattedMacroValue(used)) / \(formattedMacroValue(target)) \(unit)")
                     .font(.caption.weight(.semibold))
                 Spacer()
-                Text(remaining >= 0 ? "Осталось \(formattedMacroValue(remaining))" : "Перебор \(formattedMacroValue(abs(remaining)))")
+                Text(remaining >= 0 ? L10n.string("Осталось %@", "\(formattedMacroValue(remaining))") : L10n.string("Перебор %@", "\(formattedMacroValue(abs(remaining)))"))
                     .font(.caption)
                     .foregroundStyle(remaining >= 0 ? DesignTokens.textSecondary : .orange)
             }
@@ -292,7 +295,7 @@ struct ProgressStatsView: View {
                     .foregroundStyle(remaining >= 0 ? DesignTokens.textSecondary : .orange)
             }
 
-            Text("\(formattedMacroValue(used)) / \(formattedMacroValue(target)) г")
+            Text(L10n.string("%@ / %@ г", "\(formattedMacroValue(used))", "\(formattedMacroValue(target))"))
                 .font(.caption.weight(.semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
@@ -311,18 +314,18 @@ struct ProgressStatsView: View {
                 .font(.subheadline.weight(.semibold))
 
             if !advice.positives.isEmpty {
-                adviceList(title: "Хорошо", items: advice.positives, color: DesignTokens.accentGreen)
+                adviceList(title: L10n.string("Хорошо"), items: advice.positives, color: DesignTokens.accentGreen)
             }
 
             if !advice.improvements.isEmpty {
-                adviceList(title: "Улучшить", items: advice.improvements, color: .orange)
+                adviceList(title: L10n.string("Улучшить"), items: advice.improvements, color: .orange)
             }
 
-            Text("Следующий шаг: \(advice.nextStep)")
+            Text(L10n.string("Следующий шаг: %@", "\(advice.nextStep)"))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(DesignTokens.textPrimary)
 
-            Text("Обновлено \(shortDate(advice.generatedAt))")
+            Text(L10n.string("Обновлено %@", "\(shortDate(advice.generatedAt))"))
                 .font(.caption2)
                 .foregroundStyle(DesignTokens.textSecondary)
         }
@@ -348,21 +351,21 @@ struct ProgressStatsView: View {
 
         return CardView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("История целей")
+                Text(L10n.string("История целей"))
                     .font(.headline)
 
-                Text("График показывает завершённые дни без сегодняшнего, чтобы было видно, как часто вы превышаете цель или не добираете её.")
+                Text(L10n.string("График показывает завершённые дни без сегодняшнего, чтобы было видно, как часто вы превышаете цель или не добираете её."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
 
-                Picker("Период", selection: $nutritionHistoryRange) {
+                Picker(L10n.string("Период"), selection: $nutritionHistoryRange) {
                     ForEach(NutritionHistoryRange.allCases) { range in
                         Text(range.title).tag(range)
                     }
                 }
                 .pickerStyle(.segmented)
 
-                Picker("Показатель", selection: $nutritionMetric) {
+                Picker(L10n.string("Показатель"), selection: $nutritionMetric) {
                     ForEach(NutritionMetric.allCases) { metric in
                         Text(metric.title).tag(metric)
                     }
@@ -370,25 +373,25 @@ struct ProgressStatsView: View {
                 .pickerStyle(.segmented)
 
                 if points.isEmpty {
-                    Text("Появится после того, как в дневнике будет хотя бы один завершённый день с историей питания.")
+                    Text(L10n.string("Появится после того, как в дневнике будет хотя бы один завершённый день с историей питания."))
                         .font(.footnote)
                         .foregroundStyle(DesignTokens.textSecondary)
                 } else {
                     HStack(spacing: 12) {
-                        legendDot(color: DesignTokens.accentGreen, title: "В пределах цели")
-                        legendDot(color: .orange, title: nutritionMetric == .calories ? "Выше лимита" : "Ниже цели")
+                        legendDot(color: DesignTokens.accentGreen, title: L10n.string("В пределах цели"))
+                        legendDot(color: .orange, title: nutritionMetric == .calories ? L10n.string("Выше лимита") : L10n.string("Ниже цели"))
                     }
 
                     ScrollView(.horizontal, showsIndicators: false) {
                         Chart {
-                            RuleMark(y: .value("Цель", 100))
+                            RuleMark(y: .value(L10n.string("Цель"), 100))
                                 .foregroundStyle(DesignTokens.textSecondary.opacity(0.7))
                                 .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
 
                             ForEach(points) { point in
                                 BarMark(
-                                    x: .value("День", point.day),
-                                    y: .value("Процент", point.percentOfGoal(for: nutritionMetric))
+                                    x: .value(L10n.string("День"), point.day),
+                                    y: .value(L10n.string("Процент"), point.percentOfGoal(for: nutritionMetric))
                                 )
                                 .foregroundStyle(barColor(for: point, metric: nutritionMetric))
                             }
@@ -419,9 +422,9 @@ struct ProgressStatsView: View {
                     }
 
                     HStack(spacing: 12) {
-                        statPill(title: summary.primaryTitle, value: "\(summary.primaryCount) дн.")
-                        statPill(title: summary.secondaryTitle, value: "\(summary.secondaryCount) дн.")
-                        statPill(title: "Среднее", value: "\(Int(summary.averagePercent.rounded()))%")
+                        statPill(title: summary.primaryTitle, value: L10n.string("%@ дн.", "\(summary.primaryCount)"))
+                        statPill(title: summary.secondaryTitle, value: L10n.string("%@ дн.", "\(summary.secondaryCount)"))
+                        statPill(title: L10n.string("Среднее"), value: "\(Int(summary.averagePercent.rounded()))%")
                     }
 
                     Text(summary.footer)
@@ -456,7 +459,7 @@ struct ProgressStatsView: View {
             } catch let error as AIClient.AIClientError {
                 adviceErrorMessage = error.localizedDescription
             } catch {
-                adviceErrorMessage = "Не удалось проанализировать день."
+                adviceErrorMessage = L10n.string("Не удалось проанализировать день.")
             }
         }
     }
@@ -467,22 +470,22 @@ struct ProgressStatsView: View {
 
         return CardView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Вес")
+                Text(L10n.string("Вес"))
                     .font(.headline)
                 Chart(logs) { log in
                     LineMark(
-                        x: .value("Дата", log.date),
-                        y: .value("кг", log.weightKg)
+                        x: .value(L10n.string("Дата"), log.date),
+                        y: .value(L10n.string("кг"), log.weightKg)
                     )
                     .foregroundStyle(DesignTokens.accentGreen)
                     PointMark(
-                        x: .value("Дата", log.date),
-                        y: .value("кг", log.weightKg)
+                        x: .value(L10n.string("Дата"), log.date),
+                        y: .value(L10n.string("кг"), log.weightKg)
                     )
                     .foregroundStyle(DesignTokens.accentYellow)
 
                     if let selectedWeightLog, selectedWeightLog.id == log.id {
-                        RuleMark(x: .value("Выбранный день", selectedWeightLog.date))
+                        RuleMark(x: .value(L10n.string("Выбранный день"), selectedWeightLog.date))
                             .foregroundStyle(DesignTokens.textSecondary.opacity(0.4))
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
                             .annotation(position: .top, overflowResolution: .init(x: .fit, y: .fit)) {
@@ -490,8 +493,8 @@ struct ProgressStatsView: View {
                             }
 
                         PointMark(
-                            x: .value("Выбранная дата", selectedWeightLog.date),
-                            y: .value("Выбранный вес", selectedWeightLog.weightKg)
+                            x: .value(L10n.string("Выбранная дата"), selectedWeightLog.date),
+                            y: .value(L10n.string("Выбранный вес"), selectedWeightLog.weightKg)
                         )
                         .symbolSize(180)
                         .foregroundStyle(DesignTokens.accentYellow)
@@ -530,7 +533,7 @@ struct ProgressStatsView: View {
 
                 if let selectedWeightLog {
                     HStack {
-                        Text("Выбрано: \(formattedWeightValue(selectedWeightLog.weightKg)) кг · \(shortDate(selectedWeightLog.date))")
+                        Text(L10n.string("Выбрано: %@ кг · %@", "\(formattedWeightValue(selectedWeightLog.weightKg))", "\(shortDate(selectedWeightLog.date))"))
                             .font(.caption)
                             .foregroundStyle(DesignTokens.textSecondary)
 
@@ -539,20 +542,20 @@ struct ProgressStatsView: View {
                         Button(role: .destructive) {
                             showDeleteWeightConfirm = true
                         } label: {
-                            Label("Удалить", systemImage: "trash")
+                            Label(L10n.string("Удалить"), systemImage: "trash")
                                 .font(.caption.weight(.semibold))
                         }
                         .buttonStyle(.borderless)
                     }
                 } else {
-                    Text("Нажмите на точку графика, чтобы увидеть сохранённое значение веса.")
+                    Text(L10n.string("Нажмите на точку графика, чтобы увидеть сохранённое значение веса."))
                         .font(.caption)
                         .foregroundStyle(DesignTokens.textSecondary)
                 }
 
                 if let last = logs.last, let first = logs.first, first.id != last.id {
                     let delta = last.weightKg - first.weightKg
-                    Text(delta < 0 ? "С \(shortDate(first.date)): \(String(format: "%.1f", delta)) кг" : "С \(shortDate(first.date)): +\(String(format: "%.1f", delta)) кг")
+                    Text(delta < 0 ? L10n.string("С %@: %@ кг", "\(shortDate(first.date))", "\(String(format: "%.1f", delta))") : L10n.string("С %@: +%@ кг", "\(shortDate(first.date))", "\(String(format: "%.1f", delta))"))
                         .font(.caption)
                         .foregroundStyle(DesignTokens.textSecondary)
                 }
@@ -562,13 +565,14 @@ struct ProgressStatsView: View {
 
     private func shortDate(_ d: Date) -> String {
         let f = DateFormatter()
-        f.dateFormat = "d.MM.yy"
+        f.locale = L10n.locale
+        f.setLocalizedDateFormatFromTemplate("dMMyy")
         return f.string(from: d)
     }
 
     private func selectedWeightTooltip(_ log: WeightLogEntry) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(formattedWeightValue(log.weightKg) + " кг")
+            Text(formattedWeightValue(log.weightKg) + L10n.string(" кг"))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(DesignTokens.textPrimary)
             Text(shortDate(log.date))
@@ -790,7 +794,7 @@ struct ProgressStatsView: View {
 
     private func chartShortDate(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.locale = L10n.locale
         formatter.dateFormat = nutritionHistoryRange == .week ? "E\nd.MM" : "d.MM"
         return formatter.string(from: date)
     }
@@ -806,33 +810,33 @@ struct ProgressStatsView: View {
             let overLimitCount = points.filter { $0.actualValue(for: .calories) > $0.targetValue(for: .calories) }.count
             let withinLimitCount = points.count - overLimitCount
             return (
-                primaryTitle: "Выше лимита",
+                primaryTitle: L10n.string("Выше лимита"),
                 primaryCount: overLimitCount,
-                secondaryTitle: "В пределах",
+                secondaryTitle: L10n.string("В пределах"),
                 secondaryCount: withinLimitCount,
                 averagePercent: averagePercent,
-                footer: "Оранжевые столбцы показывают дни, когда калорий было больше дневной цели."
+                footer: L10n.string("Оранжевые столбцы показывают дни, когда калорий было больше дневной цели.")
             )
         case .protein:
             let reachedGoalCount = points.filter { $0.actualValue(for: .protein) >= $0.targetValue(for: .protein) }.count
             let belowGoalCount = points.count - reachedGoalCount
             return (
-                primaryTitle: "Цель достигнута",
+                primaryTitle: L10n.string("Цель достигнута"),
                 primaryCount: reachedGoalCount,
-                secondaryTitle: "Не добрали",
+                secondaryTitle: L10n.string("Не добрали"),
                 secondaryCount: belowGoalCount,
                 averagePercent: averagePercent,
-                footer: "Оранжевые столбцы показывают дни, когда белка было меньше дневной цели."
+                footer: L10n.string("Оранжевые столбцы показывают дни, когда белка было меньше дневной цели.")
             )
         }
     }
 
     private func formattedGrams(_ value: Double) -> String {
         if value.rounded() == value {
-            return "\(Int(value)) г"
+            return L10n.string("%@ г", "\(Int(value))")
         }
 
-        return String(format: "%.1f г", value)
+        return String(format: L10n.string("%.1f г"), value)
     }
 
     private func formattedMacroValue(_ value: Double) -> String {

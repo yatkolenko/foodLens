@@ -85,11 +85,11 @@ struct EditProfileView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Параметры")
+                Text(L10n.string("Параметры"))
                     .font(.title2.bold())
 
-                pickerCard(title: "Пол") {
-                    Picker("Пол", selection: $sex) {
+                pickerCard(title: L10n.string("Пол")) {
+                    Picker(L10n.string("Пол"), selection: $sex) {
                         ForEach(Sex.allCases, id: \.self) { value in
                             Text(value.title).tag(value)
                         }
@@ -97,28 +97,28 @@ struct EditProfileView: View {
                     .pickerStyle(.segmented)
                 }
 
-                pickerCard(title: "Возраст") {
-                    Picker("Возраст", selection: $ageIndex) {
+                pickerCard(title: L10n.string("Возраст")) {
+                    Picker(L10n.string("Возраст"), selection: $ageIndex) {
                         ForEach(ages.indices, id: \.self) { index in
-                            Text("\(ages[index]) лет").tag(index)
+                            Text(L10n.string("%@ лет", "\(ages[index])")).tag(index)
                         }
                     }
                     .pickerStyle(.wheel)
                     .frame(height: 120)
                 }
 
-                pickerCard(title: "Рост") {
-                    Picker("Рост", selection: $heightIndex) {
+                pickerCard(title: L10n.string("Рост")) {
+                    Picker(L10n.string("Рост"), selection: $heightIndex) {
                         ForEach(heightsCm.indices, id: \.self) { index in
-                            Text("\(heightsCm[index]) см").tag(index)
+                            Text(L10n.string("%@ см", "\(heightsCm[index])")).tag(index)
                         }
                     }
                     .pickerStyle(.wheel)
                     .frame(height: 120)
                 }
 
-                pickerCard(title: "Текущий вес") {
-                    Picker("Вес", selection: $weightIndex) {
+                pickerCard(title: L10n.string("Текущий вес")) {
+                    Picker(L10n.string("Вес"), selection: $weightIndex) {
                         ForEach(weightsDisplay.indices, id: \.self) { index in
                             Text(formattedWeight(weightsDisplay[index])).tag(index)
                         }
@@ -127,9 +127,9 @@ struct EditProfileView: View {
                     .frame(height: 120)
                 }
 
-                pickerCard(title: "Активность") {
+                pickerCard(title: L10n.string("Активность")) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Picker("Активность", selection: $activity) {
+                        Picker(L10n.string("Активность"), selection: $activity) {
                             ForEach(ActivityLevel.allCases, id: \.self) { value in
                                 Text(value.title).tag(value)
                             }
@@ -143,9 +143,9 @@ struct EditProfileView: View {
                     }
                 }
 
-                pickerCard(title: "Цель") {
+                pickerCard(title: L10n.string("Цель")) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Picker("Цель", selection: $goal) {
+                        Picker(L10n.string("Цель"), selection: $goal) {
                             ForEach(GoalType.allCases, id: \.self) { value in
                                 Text(value.title).tag(value)
                             }
@@ -160,9 +160,9 @@ struct EditProfileView: View {
                 }
 
                 if goal == .lose {
-                    pickerCard(title: "Целевой вес") {
+                    pickerCard(title: L10n.string("Целевой вес")) {
                         VStack(alignment: .leading, spacing: 10) {
-                            Picker("Целевой вес", selection: $targetWeightIndex) {
+                            Picker(L10n.string("Целевой вес"), selection: $targetWeightIndex) {
                                 ForEach(weightsDisplay.indices, id: \.self) { index in
                                     Text(formattedWeight(weightsDisplay[index])).tag(index)
                                 }
@@ -171,7 +171,7 @@ struct EditProfileView: View {
                             .frame(height: 120)
 
                             if !isTargetWeightValid {
-                                Text("Целевой вес должен быть ниже текущего.")
+                                Text(L10n.string("Целевой вес должен быть ниже текущего."))
                                     .font(.footnote)
                                     .foregroundStyle(.red)
                             }
@@ -180,19 +180,19 @@ struct EditProfileView: View {
 
                     CardView {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Калории для снижения веса")
+                            Text(L10n.string("Калории для снижения веса"))
                                 .font(.headline)
                             Stepper(value: caloriesBinding, in: caloriesRange, step: 50) {
-                                Text("\(Int((customCaloriesKcal ?? recommendedPlan.caloriesKcal).rounded())) ккал/день")
+                                Text(L10n.string("%@ ккал/день", "\(Int((customCaloriesKcal ?? recommendedPlan.caloriesKcal).rounded()))"))
                                     .font(.headline)
                             }
 
                             if let projection = currentPlan.projection, let targetWeight = selectedTargetWeightKg {
-                                Text("При этом плане вес \(formattedWeight(targetWeight)) ориентировочно можно достичь к \(longDate(projection.estimatedDate)).")
+                                Text(L10n.string("При этом плане вес %@ ориентировочно можно достичь к %@.", "\(formattedWeight(targetWeight))", "\(longDate(projection.estimatedDate))"))
                                     .font(.footnote)
                                     .foregroundStyle(DesignTokens.textSecondary)
                             } else {
-                                Text("Если калории поднять слишком высоко, дефицит станет слишком маленьким и надёжный прогноз по дате исчезнет.")
+                                Text(L10n.string("Если калории поднять слишком высоко, дефицит станет слишком маленьким и надёжный прогноз по дате исчезнет."))
                                     .font(.footnote)
                                     .foregroundStyle(.orange)
                             }
@@ -202,7 +202,7 @@ struct EditProfileView: View {
 
                 CardView {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Пересчёт плана")
+                        Text(L10n.string("Пересчёт плана"))
                             .font(.headline)
                         Text(currentPlan.summary)
                             .font(.footnote)
@@ -213,7 +213,7 @@ struct EditProfileView: View {
                 Button {
                     saveProfile()
                 } label: {
-                    Text("Сохранить и пересчитать")
+                    Text(L10n.string("Сохранить и пересчитать"))
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(!isTargetWeightValid)
@@ -222,7 +222,7 @@ struct EditProfileView: View {
             .padding(.bottom, 32)
         }
         .background(DesignTokens.background)
-        .navigationTitle("Изменить профиль")
+        .navigationTitle(L10n.string("Изменить профиль"))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: sex) { _, _ in
             resetCaloriesOverride()
@@ -331,14 +331,14 @@ struct EditProfileView: View {
 
     private func formattedWeight(_ value: Double) -> String {
         if value.truncatingRemainder(dividingBy: 1) == 0 {
-            return String(format: "%.0f кг", value)
+            return String(format: L10n.string("%.0f кг"), value)
         }
-        return String(format: "%.1f кг", value)
+        return String(format: L10n.string("%.1f кг"), value)
     }
 
     private func longDate(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.locale = L10n.locale
         formatter.dateStyle = .long
         return formatter.string(from: date)
     }

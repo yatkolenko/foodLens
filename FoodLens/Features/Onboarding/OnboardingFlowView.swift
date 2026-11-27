@@ -101,20 +101,36 @@ struct OnboardingFlowView: View {
     }
 
     private var welcomePage: some View {
+        GeometryReader { geometry in
+            ScrollView {
+                welcomeContent
+                    .frame(minHeight: geometry.size.height)
+            }
+            .scrollIndicators(.hidden)
+        }
+    }
+
+    private var welcomeContent: some View {
         VStack(alignment: .leading, spacing: 20) {
+            HStack {
+                Spacer()
+                LanguagePicker()
+                    .frame(maxWidth: 240)
+            }
+
             Spacer(minLength: 20)
             Text("FoodLens")
                 .font(.largeTitle.bold())
                 .foregroundStyle(DesignTokens.textPrimary)
-            Text("Дневник питания с разбором блюд по фото. План калорий и макросов рассчитывается локально по формулам, а фото-анализ помогает заполнять блюда быстрее.")
+            Text(L10n.string("Дневник питания с разбором блюд по фото. План калорий и макросов рассчитывается локально по формулам, а фото-анализ помогает заполнять блюда быстрее."))
                 .font(.body)
                 .foregroundStyle(DesignTokens.textSecondary)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Искусственный интеллект")
+                Text(L10n.string("Искусственный интеллект"))
                     .font(.headline)
                     .foregroundStyle(DesignTokens.textPrimary)
-                Text(aiConfiguration.isConfigured ? "Настроен и готов помогать с распознаванием блюд по фото." : "Пока не настроен. План питания и дневник будут работать, а распознавание фото можно будет включить позже.")
+                Text(aiConfiguration.isConfigured ? L10n.string("Настроен и готов помогать с распознаванием блюд по фото.") : L10n.string("Пока не настроен. План питания и дневник будут работать, а распознавание фото можно будет включить позже."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
             }
@@ -131,11 +147,11 @@ struct OnboardingFlowView: View {
             .shadow(color: DesignTokens.cardShadow, radius: 8, x: 0, y: 2)
 
             VStack(spacing: 8) {
-                Text("Создатель")
+                Text(L10n.string("Создатель"))
                     .font(.headline)
                     .foregroundStyle(DesignTokens.textPrimary)
 
-                Text("Dmytro Yatkolenko for personal use with my love Sofiia \(Text(Image(systemName: "heart.fill")).foregroundStyle(.red))")
+                Text("Dmytro Yatkolenko")
                 .font(.footnote)
                 .foregroundStyle(DesignTokens.textSecondary)
                 .multilineTextAlignment(.center)
@@ -158,7 +174,7 @@ struct OnboardingFlowView: View {
             Button {
                 step = .profile
             } label: {
-                Text("Далее")
+                Text(L10n.string("Далее"))
             }
             .buttonStyle(PrimaryButtonStyle())
         }
@@ -167,11 +183,11 @@ struct OnboardingFlowView: View {
     private var profilePage: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Ваш профиль")
+                Text(L10n.string("Ваш профиль"))
                     .font(.title2.bold())
 
-                pickerCard(title: "Пол") {
-                    Picker("Пол", selection: $sex) {
+                pickerCard(title: L10n.string("Пол")) {
+                    Picker(L10n.string("Пол"), selection: $sex) {
                         ForEach(Sex.allCases, id: \.self) { value in
                             Text(value.title).tag(value)
                         }
@@ -179,28 +195,28 @@ struct OnboardingFlowView: View {
                     .pickerStyle(.segmented)
                 }
 
-                pickerCard(title: "Возраст") {
-                    Picker("Возраст", selection: $ageIndex) {
+                pickerCard(title: L10n.string("Возраст")) {
+                    Picker(L10n.string("Возраст"), selection: $ageIndex) {
                         ForEach(ages.indices, id: \.self) { index in
-                            Text("\(ages[index]) лет").tag(index)
+                            Text(L10n.string("%@ лет", "\(ages[index])")).tag(index)
                         }
                     }
                     .pickerStyle(.wheel)
                     .frame(height: 120)
                 }
 
-                pickerCard(title: "Рост") {
-                    Picker("Рост", selection: $heightIndex) {
+                pickerCard(title: L10n.string("Рост")) {
+                    Picker(L10n.string("Рост"), selection: $heightIndex) {
                         ForEach(heightsCm.indices, id: \.self) { index in
-                            Text("\(heightsCm[index]) см").tag(index)
+                            Text(L10n.string("%@ см", "\(heightsCm[index])")).tag(index)
                         }
                     }
                     .pickerStyle(.wheel)
                     .frame(height: 120)
                 }
 
-                pickerCard(title: "Вес") {
-                    Picker("Вес", selection: $weightIndex) {
+                pickerCard(title: L10n.string("Вес")) {
+                    Picker(L10n.string("Вес"), selection: $weightIndex) {
                         ForEach(weightsDisplay.indices, id: \.self) { index in
                             Text(formattedWeight(weightsDisplay[index])).tag(index)
                         }
@@ -209,9 +225,9 @@ struct OnboardingFlowView: View {
                     .frame(height: 120)
                 }
 
-                pickerCard(title: "Активность") {
+                pickerCard(title: L10n.string("Активность")) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Picker("Активность", selection: $activity) {
+                        Picker(L10n.string("Активность"), selection: $activity) {
                             ForEach(ActivityLevel.allCases, id: \.self) { value in
                                 Text(value.title).tag(value)
                             }
@@ -225,9 +241,9 @@ struct OnboardingFlowView: View {
                     }
                 }
 
-                pickerCard(title: "Цель") {
+                pickerCard(title: L10n.string("Цель")) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Picker("Цель", selection: $goal) {
+                        Picker(L10n.string("Цель"), selection: $goal) {
                             ForEach(GoalType.allCases, id: \.self) { value in
                                 Text(value.title).tag(value)
                             }
@@ -242,9 +258,9 @@ struct OnboardingFlowView: View {
                 }
 
                 if goal == .lose {
-                    pickerCard(title: "До какого веса хотите похудеть") {
+                    pickerCard(title: L10n.string("До какого веса хотите похудеть")) {
                         VStack(alignment: .leading, spacing: 10) {
-                            Picker("Целевой вес", selection: $targetWeightIndex) {
+                            Picker(L10n.string("Целевой вес"), selection: $targetWeightIndex) {
                                 ForEach(weightsDisplay.indices, id: \.self) { index in
                                     Text(formattedWeight(weightsDisplay[index])).tag(index)
                                 }
@@ -253,11 +269,11 @@ struct OnboardingFlowView: View {
                             .frame(height: 120)
 
                             if !isTargetWeightValid {
-                                Text("Целевой вес должен быть ниже текущего.")
+                                Text(L10n.string("Целевой вес должен быть ниже текущего."))
                                     .font(.footnote)
                                     .foregroundStyle(.red)
                             } else if let selectedTargetWeightKg {
-                                Text("Сейчас: \(formattedWeight(currentWeightKg)), цель: \(formattedWeight(selectedTargetWeightKg)).")
+                                Text(L10n.string("Сейчас: %@, цель: %@.", "\(formattedWeight(currentWeightKg))", "\(formattedWeight(selectedTargetWeightKg))"))
                                     .font(.footnote)
                                     .foregroundStyle(DesignTokens.textSecondary)
                             }
@@ -268,7 +284,7 @@ struct OnboardingFlowView: View {
                 Button {
                     preparePlanStep()
                 } label: {
-                    Text("Посмотреть план")
+                    Text(L10n.string("Посмотреть план"))
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 .padding(.top, 8)
@@ -282,42 +298,42 @@ struct OnboardingFlowView: View {
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Ваш дневной план")
+                Text(L10n.string("Ваш дневной план"))
                     .font(.title2.bold())
 
                 CardView {
                     VStack(alignment: .leading, spacing: 14) {
-                        metricRow("Калории", "\(Int(plan.caloriesKcal)) ккал")
-                        metricRow("Белок", String(format: "%.0f г", plan.proteinG))
-                        metricRow("Углеводы", String(format: "%.0f г", plan.carbsG))
-                        metricRow("Жиры", String(format: "%.0f г", plan.fatG))
-                        metricRow("Клетчатка", String(format: "%.0f г", plan.fiberG))
-                        metricRow("Вода", String(format: "%.1f л", plan.waterLiters))
+                        metricRow(L10n.string("Калории"), L10n.string("%@ ккал", "\(Int(plan.caloriesKcal))"))
+                        metricRow(L10n.string("Белок"), String(format: L10n.string("%.0f г"), plan.proteinG))
+                        metricRow(L10n.string("Углеводы"), String(format: L10n.string("%.0f г"), plan.carbsG))
+                        metricRow(L10n.string("Жиры"), String(format: L10n.string("%.0f г"), plan.fatG))
+                        metricRow(L10n.string("Клетчатка"), String(format: L10n.string("%.0f г"), plan.fiberG))
+                        metricRow(L10n.string("Вода"), String(format: L10n.string("%.1f л"), plan.waterLiters))
                     }
                 }
 
                 if goal == .lose {
                     CardView {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Калории для снижения веса")
+                            Text(L10n.string("Калории для снижения веса"))
                                 .font(.headline)
 
                             Stepper(value: caloriesBinding, in: caloriesRange, step: 50) {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("\(Int((customCaloriesKcal ?? plan.caloriesKcal).rounded())) ккал/день")
+                                    Text(L10n.string("%@ ккал/день", "\(Int((customCaloriesKcal ?? plan.caloriesKcal).rounded()))"))
                                         .font(.headline)
-                                    Text("Можно подстроить калории вручную. Чем ниже калорийность, тем быстрее цель, но не опускайтесь слишком низко.")
+                                    Text(L10n.string("Можно подстроить калории вручную. Чем ниже калорийность, тем быстрее цель, но не опускайтесь слишком низко."))
                                         .font(.footnote)
                                         .foregroundStyle(DesignTokens.textSecondary)
                                 }
                             }
 
                             if let projection = plan.projection, let selectedTargetWeightKg {
-                                Text("При таком плане вес \(formattedWeight(selectedTargetWeightKg)) ориентировочно можно достичь к \(longDate(projection.estimatedDate)) — примерно через \(formattedDuration(days: projection.estimatedDays)).")
+                                Text(L10n.string("При таком плане вес %@ ориентировочно можно достичь к %@ — примерно через %@.", "\(formattedWeight(selectedTargetWeightKg))", "\(longDate(projection.estimatedDate))", "\(formattedDuration(days: projection.estimatedDays))"))
                                     .font(.footnote)
                                     .foregroundStyle(DesignTokens.textSecondary)
                             } else {
-                                Text("При выбранной калорийности срок достижения цели не рассчитывается, потому что дефицит слишком маленький или отсутствует.")
+                                Text(L10n.string("При выбранной калорийности срок достижения цели не рассчитывается, потому что дефицит слишком маленький или отсутствует."))
                                     .font(.footnote)
                                     .foregroundStyle(.orange)
                             }
@@ -327,7 +343,7 @@ struct OnboardingFlowView: View {
 
                 CardView {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Как рассчитан план")
+                        Text(L10n.string("Как рассчитан план"))
                             .font(.headline)
                         Text(plan.summary)
                             .font(.footnote)
@@ -338,7 +354,7 @@ struct OnboardingFlowView: View {
                 Button {
                     finishOnboarding(with: plan)
                 } label: {
-                    Text("Начать пользоваться")
+                    Text(L10n.string("Начать пользоваться"))
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 .padding(.top, 8)
@@ -433,27 +449,27 @@ struct OnboardingFlowView: View {
 
     private func formattedWeight(_ value: Double) -> String {
         if value.truncatingRemainder(dividingBy: 1) == 0 {
-            return String(format: "%.0f кг", value)
+            return String(format: L10n.string("%.0f кг"), value)
         }
-        return String(format: "%.1f кг", value)
+        return String(format: L10n.string("%.1f кг"), value)
     }
 
     private func longDate(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.locale = L10n.locale
         formatter.dateStyle = .long
         return formatter.string(from: date)
     }
 
     private func formattedDuration(days: Int) -> String {
         if days < 14 {
-            return "\(days) дн."
+            return L10n.string("%@ дн.", "\(days)")
         }
         let weeks = Double(days) / 7.0
         if weeks < 8 {
-            return String(format: "%.1f нед.", weeks)
+            return String(format: L10n.string("%.1f нед."), weeks)
         }
         let months = Double(days) / 30.0
-        return String(format: "%.1f мес.", months)
+        return String(format: L10n.string("%.1f мес."), months)
     }
 }

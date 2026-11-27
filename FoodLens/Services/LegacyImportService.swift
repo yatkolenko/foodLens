@@ -22,51 +22,32 @@ enum LegacyImportService {
         var errorDescription: String? {
             switch self {
             case .invalidFileFormat:
-                return "Файл не похож ни на корректный CSV, ни на поддерживаемый JSON."
+                return L10n.errorString("Файл не похож ни на корректный CSV, ни на поддерживаемый JSON.")
             case .invalidJSON:
-                return "Файл не похож на корректный JSON в ожидаемом формате."
+                return L10n.errorString("Файл не похож на корректный JSON в ожидаемом формате.")
             case .invalidCSV:
-                return "Файл не похож на корректный CSV в ожидаемом формате."
+                return L10n.errorString("Файл не похож на корректный CSV в ожидаемом формате.")
             case .invalidCSVRow(let index, let message):
-                return "Ошибка в строке CSV \(index): \(message)"
+                return L10n.errorString("Ошибка в строке CSV %@: %@", "\(index)", "\(message)")
             case .emptyPayload:
-                return "В файле нет данных для импорта. Нужны хотя бы записи питания, веса или воды."
+                return L10n.errorString("В файле нет данных для импорта. Нужны хотя бы записи питания, веса или воды.")
             case .invalidEntry(let index, let message):
-                return "Ошибка в entries[\(index)]: \(message)"
+                return L10n.errorString("Ошибка в entries[%@]: %@", "\(index)", "\(message)")
             case .invalidWeight(let index, let message):
-                return "Ошибка в weightLogs[\(index)]: \(message)"
+                return L10n.errorString("Ошибка в weightLogs[%@]: %@", "\(index)", "\(message)")
             case .invalidWater(let index, let message):
-                return "Ошибка в waterLogs[\(index)]: \(message)"
+                return L10n.errorString("Ошибка в waterLogs[%@]: %@", "\(index)", "\(message)")
             }
         }
     }
 
-    static let aiChatPrompt: String = """
-    У меня есть скриншоты из приложения для питания. Извлеки из них данные и создай CSV-файл для скачивания.
-    Не пиши пояснений в сообщении и не используй markdown. Верни только готовый CSV-файл.
+    static var aiChatPrompt: String {
+        L10n.string("import.ai_chat_prompt")
+    }
 
-    Используй CSV с таким заголовком:
-    recordType,date,time,mealType,foodName,caloriesKcal,proteinG,carbsG,fatG,weightGrams,weightKg,waterLiters,notes
-
-    Правила:
-    1. Для строк с едой используй recordType=entry.
-    2. Для строк с весом используй recordType=weight.
-    3. Для строк с водой используй recordType=water.
-    4. Для entry обязательно постарайся вернуть: date, foodName, caloriesKcal.
-    5. Поля time, mealType, proteinG, carbsG, fatG, weightGrams и notes можно оставлять пустыми, если их нет на скриншоте.
-    6. Вода и история веса не обязательны. Если их нет, просто не добавляй такие строки.
-    7. mealType используй как breakfast, snack, lunch или dinner.
-    8. Если внутри текста есть запятые, заключай поле в обычные двойные кавычки.
-    9. Все числа должны быть обычными числами без единиц измерения.
-    """
-
-    static let exampleCSV: String = """
-    recordType,date,time,mealType,foodName,caloriesKcal,proteinG,carbsG,fatG,weightGrams,weightKg,waterLiters,notes
-    entry,2026-03-14,08:30,breakfast,"1 сырник, 4 вареных яйца, 2 черных кофе",520,32,,,310,,,"Импорт со скриншота"
-    entry,2026-03-14,,lunch,"Курица с рисом",640,,,,,,,
-    weight,2026-03-14,,,,,,,,,85.5,,
-    water,2026-03-14,,,,,,,,,,2.25,
-    """
+    static var exampleCSV: String {
+        L10n.string("import.example_csv")
+    }
 
     static func parse(data: Data, fileExtension: String? = nil) throws -> ImportPayload {
         let normalizedString = normalizedText(from: data)
@@ -261,7 +242,7 @@ enum LegacyImportService {
                 let water = try buildWaterLog(fromCSV: mappedRow, rowNumber: rowNumber)
                 waterByDay[water.key] = water.value
             default:
-                throw ImportError.invalidCSVRow(rowNumber, "recordType должен быть entry, weight или water.")
+                throw ImportError.invalidCSVRow(rowNumber, L10n.string("recordType должен быть entry, weight или water."))
             }
         }
 
@@ -280,29 +261,29 @@ enum LegacyImportService {
     private static func buildEntry(from raw: RawEntry, index: Int, sourceApp: String?) throws -> FoodEntry {
         let foodName = trimmedNilIfEmpty(raw.foodName)
         guard let foodName else {
-            throw ImportError.invalidEntry(index, "foodName пустой.")
+            throw ImportError.invalidEntry(index, L10n.string("foodName пустой."))
         }
 
         guard raw.caloriesKcal.value >= 0 else {
-            throw ImportError.invalidEntry(index, "caloriesKcal не может быть отрицательным.")
+            throw ImportError.invalidEntry(index, L10n.string("caloriesKcal не может быть отрицательным."))
         }
         if let protein = raw.proteinG?.value, protein < 0 {
-            throw ImportError.invalidEntry(index, "proteinG не может быть отрицательным.")
+            throw ImportError.invalidEntry(index, L10n.string("proteinG не может быть отрицательным."))
         }
         if let carbs = raw.carbsG?.value, carbs < 0 {
-            throw ImportError.invalidEntry(index, "carbsG не может быть отрицательным.")
+            throw ImportError.invalidEntry(index, L10n.string("carbsG не может быть отрицательным."))
         }
         if let fat = raw.fatG?.value, fat < 0 {
-            throw ImportError.invalidEntry(index, "fatG не может быть отрицательным.")
+            throw ImportError.invalidEntry(index, L10n.string("fatG не может быть отрицательным."))
         }
         if let weightGrams = raw.weightGrams, weightGrams.value <= 0 {
-            throw ImportError.invalidEntry(index, "weightGrams должен быть больше 0, если указан.")
+            throw ImportError.invalidEntry(index, L10n.string("weightGrams должен быть больше 0, если указан."))
         }
 
         let consumptionDate = try parseEntryDate(raw.date, time: raw.time, index: index)
         let mealType = parseMealType(raw.mealType, fallbackDate: consumptionDate)
 
-        let assumptions = trimmedNilIfEmpty(sourceApp).map { "Импортировано из \($0)" } ?? "Импортировано из другого приложения"
+        let assumptions = trimmedNilIfEmpty(sourceApp).map { L10n.string("Импортировано из %@", "\($0)") } ?? L10n.string("Импортировано из другого приложения")
 
         return FoodEntry(
             id: UUID(),
@@ -327,11 +308,11 @@ enum LegacyImportService {
 
     private static func buildWeightLog(from raw: RawWeightLog, index: Int) throws -> WeightLogEntry {
         guard raw.weightKg.value > 0 else {
-            throw ImportError.invalidWeight(index, "weightKg должен быть больше 0.")
+            throw ImportError.invalidWeight(index, L10n.string("weightKg должен быть больше 0."))
         }
 
         guard let date = parseDay(raw.date) else {
-            throw ImportError.invalidWeight(index, "date должен быть в формате YYYY-MM-DD.")
+            throw ImportError.invalidWeight(index, L10n.string("date должен быть в формате YYYY-MM-DD."))
         }
 
         return WeightLogEntry(
@@ -343,11 +324,11 @@ enum LegacyImportService {
 
     private static func buildWaterLog(from raw: RawWaterLog, index: Int) throws -> (key: String, value: Double) {
         guard raw.liters.value > 0 else {
-            throw ImportError.invalidWater(index, "liters должен быть больше 0.")
+            throw ImportError.invalidWater(index, L10n.string("liters должен быть больше 0."))
         }
 
         guard let date = parseDay(raw.date) else {
-            throw ImportError.invalidWater(index, "date должен быть в формате YYYY-MM-DD.")
+            throw ImportError.invalidWater(index, L10n.string("date должен быть в формате YYYY-MM-DD."))
         }
 
         return (Calendar.current.dayKey(for: date), raw.liters.value)
@@ -355,16 +336,16 @@ enum LegacyImportService {
 
     private static func buildEntry(fromCSV row: [String: String], rowNumber: Int) throws -> FoodEntry {
         guard let dateValue = field("date", in: row) else {
-            throw ImportError.invalidCSVRow(rowNumber, "для entry обязательно поле date.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("для entry обязательно поле date."))
         }
         guard let foodName = field("foodname", in: row) else {
-            throw ImportError.invalidCSVRow(rowNumber, "для entry обязательно поле foodName.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("для entry обязательно поле foodName."))
         }
         guard let calories = parseDouble(field("calorieskcal", in: row)) else {
-            throw ImportError.invalidCSVRow(rowNumber, "для entry обязательно поле caloriesKcal.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("для entry обязательно поле caloriesKcal."))
         }
         guard calories >= 0 else {
-            throw ImportError.invalidCSVRow(rowNumber, "caloriesKcal не может быть отрицательным.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("caloriesKcal не может быть отрицательным."))
         }
 
         let time = field("time", in: row)
@@ -392,17 +373,17 @@ enum LegacyImportService {
                 carbsG: carbs ?? 0,
                 fatG: fat ?? 0,
                 confidence: nil,
-                assumptions: "Импортировано из AI chat"
+                assumptions: L10n.string("Импортировано из AI chat")
             )
         )
     }
 
     private static func buildWeightLog(fromCSV row: [String: String], rowNumber: Int) throws -> WeightLogEntry {
         guard let dateValue = field("date", in: row), let date = parseDay(dateValue) else {
-            throw ImportError.invalidCSVRow(rowNumber, "для weight обязательно поле date в формате YYYY-MM-DD.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("для weight обязательно поле date в формате YYYY-MM-DD."))
         }
         guard let weight = parseDouble(field("weightkg", in: row)), weight > 0 else {
-            throw ImportError.invalidCSVRow(rowNumber, "для weight обязательно поле weightKg больше 0.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("для weight обязательно поле weightKg больше 0."))
         }
 
         return WeightLogEntry(
@@ -414,10 +395,10 @@ enum LegacyImportService {
 
     private static func buildWaterLog(fromCSV row: [String: String], rowNumber: Int) throws -> (key: String, value: Double) {
         guard let dateValue = field("date", in: row), let date = parseDay(dateValue) else {
-            throw ImportError.invalidCSVRow(rowNumber, "для water обязательно поле date в формате YYYY-MM-DD.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("для water обязательно поле date в формате YYYY-MM-DD."))
         }
         guard let liters = parseDouble(field("waterliters", in: row)), liters > 0 else {
-            throw ImportError.invalidCSVRow(rowNumber, "для water обязательно поле waterLiters больше 0.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("для water обязательно поле waterLiters больше 0."))
         }
 
         return (Calendar.current.dayKey(for: date), liters)
@@ -426,7 +407,7 @@ enum LegacyImportService {
     private static func validateMacro(_ rawValue: String?, name: String, rowNumber: Int) throws -> Double? {
         guard let rawValue = trimmedNilIfEmpty(rawValue) else { return nil }
         guard let value = parseDouble(rawValue), value >= 0 else {
-            throw ImportError.invalidCSVRow(rowNumber, "\(name) должен быть числом 0 или больше.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("%@ должен быть числом 0 или больше.", "\(name)"))
         }
         return value
     }
@@ -434,7 +415,7 @@ enum LegacyImportService {
     private static func validatePositiveOptional(_ rawValue: String?, name: String, rowNumber: Int) throws -> Double? {
         guard let rawValue = trimmedNilIfEmpty(rawValue) else { return nil }
         guard let value = parseDouble(rawValue), value > 0 else {
-            throw ImportError.invalidCSVRow(rowNumber, "\(name) должен быть числом больше 0.")
+            throw ImportError.invalidCSVRow(rowNumber, L10n.string("%@ должен быть числом больше 0.", "\(name)"))
         }
         return value
     }
@@ -445,7 +426,7 @@ enum LegacyImportService {
         }
 
         guard let day = parseDay(dateString) else {
-            throw ImportError.invalidEntry(index, "date должен быть в формате YYYY-MM-DD или ISO date-time.")
+            throw ImportError.invalidEntry(index, L10n.string("date должен быть в формате YYYY-MM-DD или ISO date-time."))
         }
 
         guard let time = trimmedNilIfEmpty(time) else {
@@ -458,7 +439,7 @@ enum LegacyImportService {
               let minute = Int(parts[1]),
               (0...23).contains(hour),
               (0...59).contains(minute) else {
-            throw ImportError.invalidEntry(index, "time должен быть в формате HH:mm.")
+            throw ImportError.invalidEntry(index, L10n.string("time должен быть в формате HH:mm."))
         }
 
         return Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: day) ?? day
@@ -467,7 +448,7 @@ enum LegacyImportService {
     private static func parseMealType(_ rawValue: String?, fallbackDate: Date) -> MealType {
         if let normalized = rawValue?.lowercased().trimmingCharacters(in: .whitespacesAndNewlines) {
             if ["breakfast", "завтрак"].contains(normalized) { return .breakfast }
-            if ["secondbreakfast", "second_breakfast", "second breakfast", "второй завтрак"].contains(normalized) { return .secondBreakfast }
+            if ["secondbreakfast", "second_breakfast", "second breakfast", "morning snack", "второй завтрак"].contains(normalized) { return .secondBreakfast }
             if ["lunch", "обед"].contains(normalized) { return .lunch }
             if ["afternoonsnack", "afternoon_snack", "afternoon snack", "полдник"].contains(normalized) { return .afternoonSnack }
             if ["dinner", "ужин"].contains(normalized) { return .dinner }

@@ -71,11 +71,11 @@ struct QuickVoiceMealView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(DesignTokens.background)
-        .navigationTitle("Быстро добавить")
+        .navigationTitle(L10n.string("Быстро добавить"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                Button("Закрыть") {
+                Button(L10n.string("Закрыть")) {
                     dismiss()
                 }
             }
@@ -126,7 +126,7 @@ struct QuickVoiceMealView: View {
                     .disabled(!canStartDictation && !speechTranscriber.isRecording)
 
                     VStack(alignment: .leading, spacing: 5) {
-                        Text(speechTranscriber.isRecording ? "Слушаю" : "Голосовой ввод")
+                        Text(speechTranscriber.isRecording ? L10n.string("Слушаю") : L10n.string("Голосовой ввод"))
                             .font(.headline)
                         Text(statusText)
                             .font(.caption)
@@ -137,7 +137,7 @@ struct QuickVoiceMealView: View {
                 }
 
                 FloatingLabelTextField(
-                    title: "Описание",
+                    title: L10n.string("Описание"),
                     text: $dictatedText,
                     axis: .vertical,
                     lineLimit: 5,
@@ -164,10 +164,10 @@ struct QuickVoiceMealView: View {
         CardView {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("Проверка")
+                    Text(L10n.string("Проверка"))
                         .font(.headline)
                     Spacer()
-                    Text("\(draftItems.count) поз.")
+                    Text(L10n.string("%@ поз.", "\(draftItems.count)"))
                         .font(.caption.weight(.bold))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
@@ -191,7 +191,7 @@ struct QuickVoiceMealView: View {
 
     private var draftItemsCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Позиции")
+            Text(L10n.string("Позиции"))
                 .font(.title3.bold())
                 .padding(.horizontal, 2)
 
@@ -224,10 +224,10 @@ struct QuickVoiceMealView: View {
                 }
 
                 HStack(spacing: 8) {
-                    macroChip("Ккал", formattedNumber(item.wrappedValue.caloriesKcal))
-                    macroChip("Б", formattedNumber(item.wrappedValue.proteinG))
-                    macroChip("У", formattedNumber(item.wrappedValue.carbsG))
-                    macroChip("Ж", formattedNumber(item.wrappedValue.fatG))
+                    macroChip(L10n.string("Ккал"), formattedNumber(item.wrappedValue.caloriesKcal))
+                    macroChip(L10n.string("Б"), formattedNumber(item.wrappedValue.proteinG))
+                    macroChip(L10n.string("У"), formattedNumber(item.wrappedValue.carbsG))
+                    macroChip(L10n.string("Ж"), formattedNumber(item.wrappedValue.fatG))
                 }
 
                 HStack(spacing: 10) {
@@ -239,7 +239,7 @@ struct QuickVoiceMealView: View {
                         .background(Capsule().fill(DesignTokens.surfaceSoftGreen))
 
                     if let weight = item.wrappedValue.estimatedWeightGrams {
-                        Text("\(formattedNumber(weight)) г")
+                        Text(L10n.string("%@ г", "\(formattedNumber(weight))"))
                             .font(.caption)
                             .foregroundStyle(DesignTokens.textSecondary)
                     }
@@ -274,21 +274,21 @@ struct QuickVoiceMealView: View {
     private var totalsCard: some View {
         CardView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("Итого")
+                Text(L10n.string("Итого"))
                     .font(.headline)
 
                 HStack(spacing: 10) {
-                    totalBadge(title: "Калории", value: "\(formattedNumber(draftTotals.calories)) ккал")
-                    totalBadge(title: "Белки", value: "\(formattedNumber(draftTotals.protein)) г")
+                    totalBadge(title: L10n.string("Калории"), value: L10n.string("%@ ккал", "\(formattedNumber(draftTotals.calories))"))
+                    totalBadge(title: L10n.string("Белки"), value: L10n.string("%@ г", "\(formattedNumber(draftTotals.protein))"))
                 }
 
                 HStack(spacing: 10) {
-                    totalBadge(title: "Углеводы", value: "\(formattedNumber(draftTotals.carbs)) г")
-                    totalBadge(title: "Жиры", value: "\(formattedNumber(draftTotals.fat)) г")
+                    totalBadge(title: L10n.string("Углеводы"), value: L10n.string("%@ г", "\(formattedNumber(draftTotals.carbs))"))
+                    totalBadge(title: L10n.string("Жиры"), value: L10n.string("%@ г", "\(formattedNumber(draftTotals.fat))"))
                 }
 
                 if draftTotals.weight > 0 {
-                    Text("Оценочный вес: \(formattedNumber(draftTotals.weight)) г")
+                    Text(L10n.string("Оценочный вес: %@ г", "\(formattedNumber(draftTotals.weight))"))
                         .font(.footnote)
                         .foregroundStyle(DesignTokens.textSecondary)
                 }
@@ -325,7 +325,7 @@ struct QuickVoiceMealView: View {
                 ProgressView()
                     .frame(maxWidth: .infinity)
             } else {
-                Label(draftItems.isEmpty ? "Проанализировать" : "Пересчитать", systemImage: "sparkles")
+                Label(draftItems.isEmpty ? L10n.string("Проанализировать") : L10n.string("Пересчитать"), systemImage: "sparkles")
                     .frame(maxWidth: .infinity)
             }
         }
@@ -340,7 +340,7 @@ struct QuickVoiceMealView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Text("Отменить")
+                    Text(L10n.string("Отменить"))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(SecondaryOutlineButtonStyle())
@@ -348,7 +348,7 @@ struct QuickVoiceMealView: View {
                 Button {
                     saveEntries()
                 } label: {
-                    Text("Добавить")
+                    Text(L10n.string("Добавить"))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(PrimaryButtonStyle())
@@ -372,11 +372,11 @@ struct QuickVoiceMealView: View {
                     .tint(DesignTokens.accentGreen)
                     .scaleEffect(1.25)
 
-                Text("Разбираем еду")
+                Text(L10n.string("Разбираем еду"))
                     .font(.headline.weight(.semibold))
                     .foregroundStyle(DesignTokens.textPrimary)
 
-                Text("Запрос выполняется, ожидаем ответ от ИИ.")
+                Text(L10n.string("Запрос выполняется, ожидаем ответ от ИИ."))
                     .font(.footnote)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(DesignTokens.textSecondary)
@@ -399,12 +399,12 @@ struct QuickVoiceMealView: View {
 
     private var statusText: String {
         if speechTranscriber.isRecording {
-            return "Можно говорить день целиком, с паузами."
+            return L10n.string("Можно говорить день целиком, с паузами.")
         }
         if !trimmedText.isEmpty {
-            return "Проверьте текст перед анализом."
+            return L10n.string("Проверьте текст перед анализом.")
         }
-        return "Нажмите микрофон или вставьте список еды."
+        return L10n.string("Нажмите микрофон или вставьте список еды.")
     }
 
     private func attemptAutoStartDictationIfNeeded() {
@@ -429,7 +429,7 @@ struct QuickVoiceMealView: View {
             } catch let error as SpeechTranscriber.SpeechTranscriberError {
                 errorMessage = error.localizedDescription
             } catch {
-                errorMessage = "Не удалось начать диктовку."
+                errorMessage = L10n.string("Не удалось начать диктовку.")
             }
         }
     }
@@ -474,7 +474,7 @@ struct QuickVoiceMealView: View {
             } catch let error as AIClient.AIClientError {
                 errorMessage = error.localizedDescription
             } catch {
-                errorMessage = "Ошибка сети."
+                errorMessage = L10n.string("Ошибка сети.")
             }
         }
     }
@@ -497,7 +497,7 @@ struct QuickVoiceMealView: View {
             let sectionItems = result.analysis.items.isEmpty
                 ? [FoodEntry.Analysis.ItemBreakdown(
                     name: result.analysis.foodName,
-                    quantityDescription: result.estimatedWeightGrams.map { "\(formattedNumber($0)) г" } ?? "1 порция",
+                    quantityDescription: result.estimatedWeightGrams.map { L10n.string("%@ г", "\(formattedNumber($0))") } ?? L10n.string("1 порция"),
                     mealType: section.mealType,
                     estimatedWeightGrams: result.estimatedWeightGrams,
                     caloriesKcal: result.analysis.caloriesKcal,
@@ -543,13 +543,13 @@ struct QuickVoiceMealView: View {
 
         return AIClient.MealAnalysisResult(
             analysis: FoodEntry.Analysis(
-                foodName: "Рацион за день",
+                foodName: L10n.string("Рацион за день"),
                 caloriesKcal: totals.calories,
                 proteinG: totals.protein,
                 carbsG: totals.carbs,
                 fatG: totals.fat,
                 confidence: confidenceCount > 0 ? confidenceSum / Double(confidenceCount) : nil,
-                assumptions: assumptions.isEmpty ? "Текст разбит на приёмы пищи по заголовкам пользователя." : assumptions.joined(separator: "\n"),
+                assumptions: assumptions.isEmpty ? L10n.string("Текст разбит на приёмы пищи по заголовкам пользователя.") : assumptions.joined(separator: "\n"),
                 items: mergedItems
             ),
             estimatedWeightGrams: totals.weight > 0 ? totals.weight : nil,
@@ -568,7 +568,7 @@ struct QuickVoiceMealView: View {
         let items = result.analysis.items.isEmpty
             ? [FoodEntry.Analysis.ItemBreakdown(
                 name: result.analysis.foodName,
-                quantityDescription: result.estimatedWeightGrams.map { "\(formattedNumber($0)) г" } ?? "1 порция",
+                quantityDescription: result.estimatedWeightGrams.map { L10n.string("%@ г", "\(formattedNumber($0))") } ?? L10n.string("1 порция"),
                 mealType: fallbackMealType,
                 estimatedWeightGrams: result.estimatedWeightGrams,
                 caloriesKcal: result.analysis.caloriesKcal,
@@ -677,12 +677,14 @@ struct QuickVoiceMealView: View {
 
     private static func looksLikeWholeDayList(_ text: String) -> Bool {
         let normalized = text
-            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
+            .folding(options: [.caseInsensitive], locale: .current)
             .lowercased()
 
         if normalized.contains("за день") ||
             normalized.contains("весь день") ||
-            normalized.contains("на весь день") {
+            normalized.contains("на весь день") ||
+            normalized.contains("whole day") ||
+            normalized.contains("all day") {
             return true
         }
 
@@ -703,15 +705,15 @@ struct QuickVoiceMealView: View {
         totalCount: Int
     ) -> MealType {
         let normalized = "\(item.name) \(item.quantityDescription)"
-            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
+            .folding(options: [.caseInsensitive], locale: .current)
             .lowercased()
         let progress = Double(index) / Double(max(totalCount - 1, 1))
 
-        if containsAny(normalized, ["кофе", "coffee", "сырник", "овсян", "каша", "яиц", "яйц", "омлет"]) {
+        if containsAny(normalized, ["кофе", "coffee", "сырник", "овсян", "каша", "яиц", "яйц", "омлет", "oatmeal", "porridge", "eggs", "omelet", "pancake"]) {
             return .breakfast
         }
 
-        if containsAny(normalized, ["skyr", "скайр", "скир", "quark", "кварк", "йогурт", "протеин", "яблок", "банан", "палоч"]) {
+        if containsAny(normalized, ["skyr", "скайр", "скир", "quark", "кварк", "йогурт", "протеин", "яблок", "банан", "палоч", "yogurt", "yoghurt", "protein", "apple", "banana"]) {
             return progress < 0.45 ? .secondBreakfast : .afternoonSnack
         }
 
@@ -719,11 +721,11 @@ struct QuickVoiceMealView: View {
             return progress > 0.65 ? .lateSnack : .secondBreakfast
         }
 
-        if containsAny(normalized, ["лаваш", "тунец", "рыб", "котлет", "филе", "кур", "индей", "говяд", "мяс"]) {
+        if containsAny(normalized, ["лаваш", "тунец", "рыб", "котлет", "филе", "кур", "индей", "говяд", "мяс", "wrap", "tuna", "fish", "chicken", "turkey", "beef", "meat"]) {
             return progress < 0.58 ? .lunch : .dinner
         }
 
-        if containsAny(normalized, ["овощ", "салат", "лютениц", "соус"]) {
+        if containsAny(normalized, ["овощ", "салат", "лютениц", "соус", "vegetable", "salad", "lyutenitsa", "sauce"]) {
             return progress < 0.58 ? .lunch : .dinner
         }
 
@@ -807,36 +809,42 @@ struct QuickVoiceMealView: View {
         guard !title.isEmpty else { return nil }
 
         let normalized = title
-            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
+            .folding(options: [.caseInsensitive], locale: .current)
             .lowercased()
 
         guard normalized.count <= 42,
               !normalized.contains(" ккал"),
               !normalized.contains(" кал"),
+              !normalized.contains(" kcal"),
+              !normalized.contains(" g "),
+              !normalized.hasSuffix(" g"),
               !normalized.contains(" г "),
               !normalized.hasSuffix(" г") else {
             return nil
         }
 
-        if normalized.contains("второй завтрак") {
+        if normalized.contains("второй завтрак") || normalized.contains("second breakfast") || normalized.contains("morning snack") || normalized.contains("late breakfast") {
             return .fixed(.secondBreakfast)
         }
-        if normalized.contains("завтрак") {
+        if normalized.contains("завтрак") || normalized.contains("breakfast") {
             return .fixed(.breakfast)
         }
-        if normalized.contains("обед") || normalized.contains("ланч") {
+        if normalized.contains("обед") || normalized.contains("ланч") || normalized.contains("lunch") {
             return .fixed(.lunch)
         }
-        if normalized.contains("полдник") {
+        if normalized.contains("полдник") || normalized.contains("afternoon snack") {
             return .fixed(.afternoonSnack)
         }
-        if normalized.contains("ужин") {
+        if normalized.contains("ужин") || normalized.contains("dinner") || normalized.contains("supper") {
             return .fixed(.dinner)
         }
-        if normalized.contains("перекус") || normalized.contains("снек") {
+        if normalized.contains("late snack") || normalized.contains("night snack") {
+            return .fixed(.lateSnack)
+        }
+        if normalized.contains("перекус") || normalized.contains("снек") || normalized.contains("snack") {
             return .floatingSnack
         }
-        if normalized.contains("дополнительно") || normalized == "еще" || normalized == "ещё" {
+        if normalized.contains("дополнительно") || normalized == "еще" || normalized == "ещё" || normalized.contains("additional") || normalized == "extras" || normalized == "extra" {
             return .additional
         }
 
@@ -913,20 +921,27 @@ struct QuickVoiceMealView: View {
         return String(format: "%.1f", value)
     }
 
-    private static let quickTokens = ["Skyr", "лютеница", "протеин", "без масла"]
+    private static var quickTokens: [String] {
+        ["Skyr", L10n.string("лютеница"), L10n.string("протеин"), L10n.string("без масла")]
+    }
 
-    private static let speechContextualStrings = [
-        "Skyr",
-        "скайр",
-        "скир",
-        "йогурт Skyr",
-        "банка Skyr",
-        "лютеница",
-        "протеин",
-        "творог",
-        "куриные котлеты",
-        "без масла"
-    ]
+    private static var speechContextualStrings: [String] {
+        if L10n.language == .english {
+            return ["Skyr", "Skyr yogurt", "lyutenitsa", "protein", "cottage cheese", "chicken patties", "no oil"]
+        }
+        return [
+            "Skyr",
+            "скайр",
+            "скир",
+            "йогурт Skyr",
+            "банка Skyr",
+            "лютеница",
+            "протеин",
+            "творог",
+            "куриные котлеты",
+            "без масла"
+        ]
+    }
 }
 
 private struct DraftFoodItem: Identifiable, Hashable {

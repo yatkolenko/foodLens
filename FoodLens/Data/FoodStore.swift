@@ -194,7 +194,11 @@ final class FoodStore: ObservableObject {
     }
 
     func nutritionAdvice(on day: Date) -> DailyNutritionAdvice? {
-        nutritionAdviceByDay[Calendar.current.dayKey(for: day)]
+        guard let advice = nutritionAdviceByDay[Calendar.current.dayKey(for: day)],
+              (advice.languageCode ?? AppLanguage.russian.rawValue) == L10n.language.rawValue else {
+            return nil
+        }
+        return advice
     }
 
     func upsertNutritionAdvice(_ advice: DailyNutritionAdvice) {

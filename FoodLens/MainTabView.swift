@@ -4,16 +4,16 @@ struct MainTabView: View {
     var body: some View {
         TabView {
             OverviewView()
-                .tabItem { Label("Обзор", systemImage: "calendar") }
+                .tabItem { Label(L10n.string("Обзор"), systemImage: "calendar") }
 
             ProgressStatsView()
-                .tabItem { Label("Прогресс", systemImage: "chart.xyaxis.line") }
+                .tabItem { Label(L10n.string("Прогресс"), systemImage: "chart.xyaxis.line") }
 
             NutritionCalculatorView()
-                .tabItem { Label("Калькулятор", systemImage: "function") }
+                .tabItem { Label(L10n.string("Калькулятор"), systemImage: "function") }
 
             ProfileView()
-                .tabItem { Label("Профиль", systemImage: "person.crop.circle") }
+                .tabItem { Label(L10n.string("Профиль"), systemImage: "person.crop.circle") }
         }
         .tint(DesignTokens.accentGreen)
         .toolbarBackground(DesignTokens.cardElevated, for: .tabBar)

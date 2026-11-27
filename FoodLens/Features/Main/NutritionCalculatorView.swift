@@ -67,16 +67,16 @@ struct NutritionCalculatorView: View {
             VStack(alignment: .leading, spacing: 18) {
                 CardView {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Калькулятор плана")
+                        Text(L10n.string("Калькулятор плана"))
                             .font(.headline)
-                        Text("Можно прикинуть норму калорий и БЖУ по своим параметрам, а для похудения или набора массы — ещё и посмотреть, сколько калорий потребуется к выбранной дате.")
+                        Text(L10n.string("Можно прикинуть норму калорий и БЖУ по своим параметрам, а для похудения или набора массы — ещё и посмотреть, сколько калорий потребуется к выбранной дате."))
                             .font(.footnote)
                             .foregroundStyle(DesignTokens.textSecondary)
                     }
                 }
 
-                pickerCard(title: "Пол") {
-                    Picker("Пол", selection: $sex) {
+                pickerCard(title: L10n.string("Пол")) {
+                    Picker(L10n.string("Пол"), selection: $sex) {
                         ForEach(Sex.allCases, id: \.self) { value in
                             Text(value.title).tag(value)
                         }
@@ -86,9 +86,9 @@ struct NutritionCalculatorView: View {
 
                 compactMetricsGrid
 
-                pickerCard(title: "Активность") {
+                pickerCard(title: L10n.string("Активность")) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Picker("Активность", selection: $activity) {
+                        Picker(L10n.string("Активность"), selection: $activity) {
                             ForEach(ActivityLevel.allCases, id: \.self) { value in
                                 Text(value.title).tag(value)
                             }
@@ -102,9 +102,9 @@ struct NutritionCalculatorView: View {
                     }
                 }
 
-                pickerCard(title: "Цель") {
+                pickerCard(title: L10n.string("Цель")) {
                     VStack(alignment: .leading, spacing: 10) {
-                        Picker("Цель", selection: $goal) {
+                        Picker(L10n.string("Цель"), selection: $goal) {
                             ForEach(GoalType.allCases, id: \.self) { value in
                                 Text(value.title).tag(value)
                             }
@@ -132,7 +132,7 @@ struct NutritionCalculatorView: View {
             .padding(.bottom, 32)
         }
         .background(DesignTokens.background)
-        .navigationTitle("Калькулятор")
+        .navigationTitle(L10n.string("Калькулятор"))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: weightIndex) { _, _ in
             adjustTargetWeightIfNeeded()
@@ -149,10 +149,10 @@ struct NutritionCalculatorView: View {
     private var compactMetricsGrid: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
-                compactPickerCard(title: "Возраст") {
-                    Picker("Возраст", selection: $ageIndex) {
+                compactPickerCard(title: L10n.string("Возраст")) {
+                    Picker(L10n.string("Возраст"), selection: $ageIndex) {
                         ForEach(ages.indices, id: \.self) { index in
-                            Text("\(ages[index]) лет").tag(index)
+                            Text(L10n.string("%@ лет", "\(ages[index])")).tag(index)
                         }
                     }
                     .pickerStyle(.wheel)
@@ -160,10 +160,10 @@ struct NutritionCalculatorView: View {
                     .clipped()
                 }
 
-                compactPickerCard(title: "Рост") {
-                    Picker("Рост", selection: $heightIndex) {
+                compactPickerCard(title: L10n.string("Рост")) {
+                    Picker(L10n.string("Рост"), selection: $heightIndex) {
                         ForEach(heightsCm.indices, id: \.self) { index in
-                            Text("\(heightsCm[index]) см").tag(index)
+                            Text(L10n.string("%@ см", "\(heightsCm[index])")).tag(index)
                         }
                     }
                     .pickerStyle(.wheel)
@@ -173,22 +173,22 @@ struct NutritionCalculatorView: View {
             }
 
             if goal == .maintain {
-                compactPickerCard(title: "Текущий вес") {
-                    weightPicker(selection: $weightIndex, label: "Вес")
+                compactPickerCard(title: L10n.string("Текущий вес")) {
+                    weightPicker(selection: $weightIndex, label: L10n.string("Вес"))
                 }
             } else {
                 HStack(spacing: 10) {
-                    compactPickerCard(title: "Текущий вес") {
-                        weightPicker(selection: $weightIndex, label: "Вес")
+                    compactPickerCard(title: L10n.string("Текущий вес")) {
+                        weightPicker(selection: $weightIndex, label: L10n.string("Вес"))
                     }
 
-                    compactPickerCard(title: "Целевой вес") {
-                        weightPicker(selection: $targetWeightIndex, label: "Целевой вес")
+                    compactPickerCard(title: L10n.string("Целевой вес")) {
+                        weightPicker(selection: $targetWeightIndex, label: L10n.string("Целевой вес"))
                     }
                 }
 
                 if !isTargetWeightValid {
-                    Text(goal == .lose ? "Целевой вес должен быть ниже текущего." : "Целевой вес должен быть выше текущего.")
+                    Text(goal == .lose ? L10n.string("Целевой вес должен быть ниже текущего.") : L10n.string("Целевой вес должен быть выше текущего."))
                         .font(.footnote)
                         .foregroundStyle(.red)
                         .padding(.horizontal, 2)
@@ -200,15 +200,15 @@ struct NutritionCalculatorView: View {
     private var recommendedPlanCard: some View {
         CardView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Рекомендованный план")
+                Text(L10n.string("Рекомендованный план"))
                     .font(.headline)
 
-                statRow("Калории", "\(Int(recommendedPlan.caloriesKcal)) ккал")
-                statRow("Белок", "\(Int(recommendedPlan.proteinG)) г")
-                statRow("Углеводы", "\(Int(recommendedPlan.carbsG)) г")
-                statRow("Жиры", "\(Int(recommendedPlan.fatG)) г")
-                statRow("Клетчатка", "\(Int(recommendedPlan.fiberG)) г")
-                statRow("Вода", String(format: "%.1f л", recommendedPlan.waterLiters))
+                statRow(L10n.string("Калории"), L10n.string("%@ ккал", "\(Int(recommendedPlan.caloriesKcal))"))
+                statRow(L10n.string("Белок"), L10n.string("%@ г", "\(Int(recommendedPlan.proteinG))"))
+                statRow(L10n.string("Углеводы"), L10n.string("%@ г", "\(Int(recommendedPlan.carbsG))"))
+                statRow(L10n.string("Жиры"), L10n.string("%@ г", "\(Int(recommendedPlan.fatG))"))
+                statRow(L10n.string("Клетчатка"), L10n.string("%@ г", "\(Int(recommendedPlan.fiberG))"))
+                statRow(L10n.string("Вода"), String(format: L10n.string("%.1f л"), recommendedPlan.waterLiters))
 
                 Divider().padding(.top, 4)
                 Text(recommendedPlanDescription)
@@ -219,15 +219,15 @@ struct NutritionCalculatorView: View {
     }
 
     private var targetDatePickerCard: some View {
-        pickerCard(title: "Дата результата") {
+        pickerCard(title: L10n.string("Дата результата")) {
             VStack(alignment: .leading, spacing: 10) {
                 DatePicker(
-                    "Хочу увидеть результат к дате",
+                    L10n.string("Хочу увидеть результат к дате"),
                     selection: $targetDate,
                     in: minimumTargetDate...,
                     displayedComponents: .date
                 )
-                .environment(\.locale, Locale(identifier: "ru_RU"))
+                .environment(\.locale, L10n.locale)
 
                 Text(targetDateHelperText)
                     .font(.footnote)
@@ -246,32 +246,32 @@ struct NutritionCalculatorView: View {
     private var recommendedProjectionText: String? {
         guard goal != .maintain else { return nil }
         guard isTargetWeightValid else {
-            return "Выберите корректный целевой вес, чтобы увидеть примерную дату достижения цели."
+            return L10n.string("Выберите корректный целевой вес, чтобы увидеть примерную дату достижения цели.")
         }
         guard let targetWeight = selectedTargetWeightKg,
               let projection = recommendedPlan.projection else {
             return nil
         }
 
-        let direction = goal == .lose ? "снижения" : "набора"
-        return "При таком темпе цель \(formattedWeight(targetWeight)) для \(direction) веса ориентировочно достижима к \(longDate(projection.estimatedDate))."
+        let direction = goal == .lose ? L10n.string("снижения") : L10n.string("набора")
+        return L10n.string("При таком темпе цель %@ для %@ веса ориентировочно достижима к %@.", "\(formattedWeight(targetWeight))", "\(direction)", "\(longDate(projection.estimatedDate))")
     }
 
     private var targetDateHelperText: String {
         guard isTargetWeightValid else {
             return goal == .lose
-                ? "Сначала выберите целевой вес ниже текущего."
-                : "Сначала выберите целевой вес выше текущего."
+                ? L10n.string("Сначала выберите целевой вес ниже текущего.")
+                : L10n.string("Сначала выберите целевой вес выше текущего.")
         }
         guard let targetDateResult else {
-            return "Выберите дату после сегодняшнего дня, и калькулятор покажет план под этот срок."
+            return L10n.string("Выберите дату после сегодняшнего дня, и калькулятор покажет план под этот срок.")
         }
 
         let weeklyChange = String(format: "%.2f", targetDateResult.weeklyWeightChangeKg)
         if targetDateResult.achievableWithinSafeRange {
-            return "К выбранной дате нужен темп около \(weeklyChange) кг в неделю. План выглядит реалистично для стартового ориентира."
+            return L10n.string("К выбранной дате нужен темп около %@ кг в неделю. План выглядит реалистично для стартового ориентира.", "\(weeklyChange)")
         }
-        return "К выбранной дате нужен слишком резкий темп: около \(weeklyChange) кг в неделю. Ниже показан более мягкий вариант."
+        return L10n.string("К выбранной дате нужен слишком резкий темп: около %@ кг в неделю. Ниже показан более мягкий вариант.", "\(weeklyChange)")
     }
 
     private var targetDateHelperColor: Color {
@@ -283,7 +283,7 @@ struct NutritionCalculatorView: View {
     private func targetDateCard(_ result: TargetDatePlan) -> some View {
         CardView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("План к выбранной дате")
+                Text(L10n.string("План к выбранной дате"))
                     .font(.headline)
 
                 Text(targetDateVerdict(for: result))
@@ -291,30 +291,30 @@ struct NutritionCalculatorView: View {
                     .foregroundStyle(result.achievableWithinSafeRange ? DesignTokens.textSecondary : .orange)
 
                 if result.achievableWithinSafeRange {
-                    Text("Чтобы прийти к \(formattedWeight(result.targetWeightKg)) к \(longDate(result.targetDate)), ориентир — около \(Int(result.plan.caloriesKcal)) ккал/день.")
+                    Text(L10n.string("Чтобы прийти к %@ к %@, ориентир — около %@ ккал/день.", "\(formattedWeight(result.targetWeightKg))", "\(longDate(result.targetDate))", "\(Int(result.plan.caloriesKcal))"))
                         .font(.footnote)
                         .foregroundStyle(DesignTokens.textSecondary)
                 } else {
-                    Text("Чтобы прийти к \(formattedWeight(result.targetWeightKg)) к \(longDate(result.targetDate)), потребовалось бы около \(Int(result.requiredCaloriesKcal.rounded())) ккал/день, что выходит за безопасный диапазон.")
+                    Text(L10n.string("Чтобы прийти к %@ к %@, потребовалось бы около %@ ккал/день, что выходит за безопасный диапазон.", "\(formattedWeight(result.targetWeightKg))", "\(longDate(result.targetDate))", "\(Int(result.requiredCaloriesKcal.rounded()))"))
                         .font(.footnote)
                         .foregroundStyle(.orange)
 
                     if let projection = result.plan.projection {
-                        Text("При реалистичном плане \(Int(result.plan.caloriesKcal)) ккал/день ближайшая ориентировочная дата — \(longDate(projection.estimatedDate)).")
+                        Text(L10n.string("При реалистичном плане %@ ккал/день ближайшая ориентировочная дата — %@.", "\(Int(result.plan.caloriesKcal))", "\(longDate(projection.estimatedDate))"))
                             .font(.footnote)
                             .foregroundStyle(DesignTokens.textSecondary)
                     } else {
-                        Text("Калькулятор показывает ближайший безопасный вариант: \(Int(result.plan.caloriesKcal)) ккал/день.")
+                        Text(L10n.string("Калькулятор показывает ближайший безопасный вариант: %@ ккал/день.", "\(Int(result.plan.caloriesKcal))"))
                             .font(.footnote)
                             .foregroundStyle(DesignTokens.textSecondary)
                     }
                 }
 
-                statRow(goal == .lose ? "Дефицит в день" : "Профицит в день", "\(Int(result.dailyEnergyDeltaKcal)) ккал")
-                statRow("Ориентир в неделю", String(format: "%.2f кг", result.weeklyWeightChangeKg))
-                statRow("Белок", "\(Int(result.plan.proteinG)) г")
-                statRow("Углеводы", "\(Int(result.plan.carbsG)) г")
-                statRow("Жиры", "\(Int(result.plan.fatG)) г")
+                statRow(goal == .lose ? L10n.string("Дефицит в день") : L10n.string("Профицит в день"), L10n.string("%@ ккал", "\(Int(result.dailyEnergyDeltaKcal))"))
+                statRow(L10n.string("Ориентир в неделю"), String(format: L10n.string("%.2f кг"), result.weeklyWeightChangeKg))
+                statRow(L10n.string("Белок"), L10n.string("%@ г", "\(Int(result.plan.proteinG))"))
+                statRow(L10n.string("Углеводы"), L10n.string("%@ г", "\(Int(result.plan.carbsG))"))
+                statRow(L10n.string("Жиры"), L10n.string("%@ г", "\(Int(result.plan.fatG))"))
             }
         }
     }
@@ -322,9 +322,9 @@ struct NutritionCalculatorView: View {
     private func targetDateVerdict(for result: TargetDatePlan) -> String {
         let weeklyChange = String(format: "%.2f", result.weeklyWeightChangeKg)
         if result.achievableWithinSafeRange {
-            return "Выбранная дата требует темп около \(weeklyChange) кг в неделю. Это нормальный ориентир, если самочувствие и прогресс остаются стабильными."
+            return L10n.string("Выбранная дата требует темп около %@ кг в неделю. Это нормальный ориентир, если самочувствие и прогресс остаются стабильными.", "\(weeklyChange)")
         }
-        return "Выбранная дата слишком близко для спокойного темпа: расчёт выходит за безопасный диапазон калорий."
+        return L10n.string("Выбранная дата слишком близко для спокойного темпа: расчёт выходит за безопасный диапазон калорий.")
     }
 
     private func compactPickerCard<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
@@ -412,14 +412,14 @@ struct NutritionCalculatorView: View {
 
     private func formattedWeight(_ value: Double) -> String {
         if value.truncatingRemainder(dividingBy: 1) == 0 {
-            return String(format: "%.0f кг", value)
+            return String(format: L10n.string("%.0f кг"), value)
         }
-        return String(format: "%.1f кг", value)
+        return String(format: L10n.string("%.1f кг"), value)
     }
 
     private func longDate(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.locale = L10n.locale
         formatter.dateStyle = .long
         return formatter.string(from: date)
     }

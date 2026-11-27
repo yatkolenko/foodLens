@@ -16,17 +16,17 @@ final class SpeechTranscriber: NSObject, ObservableObject {
         var errorDescription: String? {
             switch self {
             case .speechRecognizerUnavailable:
-                return "Распознавание речи недоступно на этом устройстве."
+                return L10n.errorString("Распознавание речи недоступно на этом устройстве.")
             case .speechRecognitionDenied:
-                return "Доступ к распознаванию речи запрещён. Разрешите его в настройках iPhone."
+                return L10n.errorString("Доступ к распознаванию речи запрещён. Разрешите его в настройках iPhone.")
             case .microphoneDenied:
-                return "Доступ к микрофону запрещён. Разрешите его в настройках iPhone."
+                return L10n.errorString("Доступ к микрофону запрещён. Разрешите его в настройках iPhone.")
             case .audioEngineUnavailable:
-                return "Не удалось получить доступ к микрофону."
+                return L10n.errorString("Не удалось получить доступ к микрофону.")
             case .recognitionUnavailable:
-                return "Системное распознавание речи сейчас недоступно."
+                return L10n.errorString("Системное распознавание речи сейчас недоступно.")
             case .failedToStart:
-                return "Не удалось начать диктовку."
+                return L10n.errorString("Не удалось начать диктовку.")
             }
         }
     }
@@ -38,7 +38,8 @@ final class SpeechTranscriber: NSObject, ObservableObject {
 
     private let audioEngine = AVAudioEngine()
     private let audioSession = AVAudioSession.sharedInstance()
-    private let speechRecognizer: SFSpeechRecognizer?
+    private var speechRecognizer: SFSpeechRecognizer?
+    private var recognitionLanguage = L10n.language
     private var recognitionRequest: SFSpeechAudioBufferRecognitionRequest?
     private var recognitionTask: SFSpeechRecognitionTask?
     private var inactivityWatchdogTask: Task<Void, Never>?
@@ -52,7 +53,7 @@ final class SpeechTranscriber: NSObject, ObservableObject {
     private let watchdogCheckIntervalNanoseconds: UInt64 = 500_000_000
 
     override init() {
-        self.speechRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "ru-RU"))
+        self.speechRecognizer = SFSpeechRecognizer(locale: L10n.language.speechLocale)
             ?? SFSpeechRecognizer(locale: Locale.autoupdatingCurrent)
             ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
         self.isRecognizerAvailable = self.speechRecognizer?.isAvailable ?? false
@@ -67,6 +68,14 @@ final class SpeechTranscriber: NSObject, ObservableObject {
     func startTranscribing(contextualStrings: [String] = []) async throws {
         errorMessage = nil
         transcript = ""
+
+        if recognitionLanguage != L10n.language {
+            stopTranscribing(resetTranscript: false)
+            recognitionLanguage = L10n.language
+            speechRecognizer = SFSpeechRecognizer(locale: recognitionLanguage.speechLocale)
+            speechRecognizer?.delegate = self
+            isRecognizerAvailable = speechRecognizer?.isAvailable ?? false
+        }
 
         guard let speechRecognizer else {
             throw SpeechTranscriberError.speechRecognizerUnavailable
@@ -136,7 +145,7 @@ final class SpeechTranscriber: NSObject, ObservableObject {
                     }
                     let nsError = error as NSError
                     if nsError.code != 301 && nsError.code != 216 {
-                        self.errorMessage = "Не удалось завершить диктовку. Попробуйте ещё раз."
+                        self.errorMessage = L10n.string("Не удалось завершить диктовку. Попробуйте ещё раз.")
                     }
                 }
                 return

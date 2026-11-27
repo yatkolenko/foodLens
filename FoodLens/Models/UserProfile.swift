@@ -6,8 +6,8 @@ enum Sex: String, Codable, CaseIterable {
 
     var title: String {
         switch self {
-        case .male: return "Мужской"
-        case .female: return "Женский"
+        case .male: return L10n.string("Мужской")
+        case .female: return L10n.string("Женский")
         }
     }
 }
@@ -31,26 +31,26 @@ enum ActivityLevel: String, Codable, CaseIterable {
 
     var title: String {
         switch self {
-        case .sedentary: return "Сидячий образ жизни"
-        case .light: return "Лёгкая активность"
-        case .moderate: return "Умеренная"
-        case .active: return "Высокая"
-        case .veryActive: return "Очень высокая"
+        case .sedentary: return L10n.string("Сидячий образ жизни")
+        case .light: return L10n.string("Лёгкая активность")
+        case .moderate: return L10n.string("Умеренная")
+        case .active: return L10n.string("Высокая")
+        case .veryActive: return L10n.string("Очень высокая")
         }
     }
 
     var description: String {
         switch self {
         case .sedentary:
-            return "Почти нет тренировок, в основном сидячая работа и мало движения в течение дня."
+            return L10n.string("Почти нет тренировок, в основном сидячая работа и мало движения в течение дня.")
         case .light:
-            return "1-3 лёгких тренировки в неделю или 6-8 тысяч шагов в день без тяжёлых нагрузок."
+            return L10n.string("1-3 лёгких тренировки в неделю или 6-8 тысяч шагов в день без тяжёлых нагрузок.")
         case .moderate:
-            return "3-5 тренировок в неделю или активный образ жизни с регулярным движением."
+            return L10n.string("3-5 тренировок в неделю или активный образ жизни с регулярным движением.")
         case .active:
-            return "5-6 интенсивных тренировок в неделю, много шагов или физически активная работа."
+            return L10n.string("5-6 интенсивных тренировок в неделю, много шагов или физически активная работа.")
         case .veryActive:
-            return "Тяжёлые тренировки почти каждый день, спорт дважды в день или очень физически тяжёлая работа."
+            return L10n.string("Тяжёлые тренировки почти каждый день, спорт дважды в день или очень физически тяжёлая работа.")
         }
     }
 
@@ -88,20 +88,20 @@ enum GoalType: String, Codable, CaseIterable {
 
     var title: String {
         switch self {
-        case .lose: return "Похудение"
-        case .maintain: return "Поддержание веса"
-        case .gain: return "Набор массы"
+        case .lose: return L10n.string("Похудение")
+        case .maintain: return L10n.string("Поддержание веса")
+        case .gain: return L10n.string("Набор массы")
         }
     }
 
     var description: String {
         switch self {
         case .lose:
-            return "План с дефицитом калорий для снижения веса и сохранения мышечной массы."
+            return L10n.string("План с дефицитом калорий для снижения веса и сохранения мышечной массы.")
         case .maintain:
-            return "План около уровня поддержки, чтобы удерживать текущий вес."
+            return L10n.string("План около уровня поддержки, чтобы удерживать текущий вес.")
         case .gain:
-            return "План с умеренным профицитом калорий для набора массы."
+            return L10n.string("План с умеренным профицитом калорий для набора массы.")
         }
     }
 }

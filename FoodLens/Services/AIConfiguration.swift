@@ -90,7 +90,7 @@ struct AIConfiguration {
     }
 
     var setupInstructions: String {
-        "Настройте \(Self.envResourceName).\(Self.envResourceExtension): выберите AI_PROVIDER=gemini, openai, cohere или mistral и заполните \(provider.keyEnvName) для активного провайдера."
+        L10n.string("Настройте %@.%@: выберите AI_PROVIDER=gemini, openai, cohere или mistral и заполните %@ для активного провайдера.", "\(Self.envResourceName)", "\(Self.envResourceExtension)", "\(provider.keyEnvName)")
     }
 
     private static func load() -> AIConfiguration {

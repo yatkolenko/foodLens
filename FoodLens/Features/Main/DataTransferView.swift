@@ -27,7 +27,7 @@ struct DataTransferView: View {
 
                 if let importSuccessMessage {
                     statusCard(
-                        title: "Импорт завершён",
+                        title: L10n.string("Импорт завершён"),
                         message: importSuccessMessage,
                         color: DesignTokens.accentGreen
                     )
@@ -35,7 +35,7 @@ struct DataTransferView: View {
 
                 if let importErrorMessage {
                     statusCard(
-                        title: "Ошибка импорта",
+                        title: L10n.string("Ошибка импорта"),
                         message: importErrorMessage,
                         color: .red
                     )
@@ -43,7 +43,7 @@ struct DataTransferView: View {
 
                 if let exportSuccessMessage {
                     statusCard(
-                        title: "Экспорт завершён",
+                        title: L10n.string("Экспорт завершён"),
                         message: exportSuccessMessage,
                         color: DesignTokens.accentGreen
                     )
@@ -51,7 +51,7 @@ struct DataTransferView: View {
 
                 if let exportErrorMessage {
                     statusCard(
-                        title: "Ошибка экспорта",
+                        title: L10n.string("Ошибка экспорта"),
                         message: exportErrorMessage,
                         color: .red
                     )
@@ -67,7 +67,7 @@ struct DataTransferView: View {
             .padding(.bottom, 32)
         }
         .background(DesignTokens.background)
-        .navigationTitle("Перенос данных")
+        .navigationTitle(L10n.string("Перенос данных"))
         .fileImporter(
             isPresented: $showingFileImporter,
             allowedContentTypes: [.commaSeparatedText, .plainText, .json],
@@ -88,15 +88,15 @@ struct DataTransferView: View {
     private var introCard: some View {
         CardView {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Как это работает")
+                Text(L10n.string("Как это работает"))
                     .font(.headline)
-                Text("Если старое приложение не умеет делать экспорт, можно использовать скриншоты и AI chat как промежуточный конвертер в CSV.")
+                Text(L10n.string("Если старое приложение не умеет делать экспорт, можно использовать скриншоты и AI chat как промежуточный конвертер в CSV."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
-                Text("Главное для импорта - история приёмов пищи. Вода и история веса тоже поддерживаются, но они полностью необязательны.")
+                Text(L10n.string("Главное для импорта - история приёмов пищи. Вода и история веса тоже поддерживаются, но они полностью необязательны."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
-                Text("После импорта записи еды попадут в FoodLens, а план и дневные цели останутся по текущему профилю приложения.")
+                Text(L10n.string("После импорта записи еды попадут в FoodLens, а план и дневные цели останутся по текущему профилю приложения."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
             }
@@ -106,12 +106,12 @@ struct DataTransferView: View {
     private var stepsCard: some View {
         CardView {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Пошагово")
+                Text(L10n.string("Пошагово"))
                     .font(.headline)
-                stepRow(number: 1, text: "Откройте старое приложение и сделайте скриншоты истории питания, воды и веса.")
-                stepRow(number: 2, text: "Загрузите скриншоты в AI chat и отправьте prompt ниже.")
-                stepRow(number: 3, text: "Попросите AI chat вернуть готовый CSV-файл для скачивания.")
-                stepRow(number: 4, text: "Выберите файл здесь, а приложение проверит формат и импортирует данные.")
+                stepRow(number: 1, text: L10n.string("Откройте старое приложение и сделайте скриншоты истории питания, воды и веса."))
+                stepRow(number: 2, text: L10n.string("Загрузите скриншоты в AI chat и отправьте prompt ниже."))
+                stepRow(number: 3, text: L10n.string("Попросите AI chat вернуть готовый CSV-файл для скачивания."))
+                stepRow(number: 4, text: L10n.string("Выберите файл здесь, а приложение проверит формат и импортирует данные."))
             }
         }
     }
@@ -119,15 +119,15 @@ struct DataTransferView: View {
     private var requiredFieldsCard: some View {
         CardView {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Какие данные нужны")
+                Text(L10n.string("Какие данные нужны"))
                     .font(.headline)
-                Text("Главное для записи еды: название блюда, дата, калории и тип приёма пищи. Белок очень желателен, вес порции тоже полезен, но они могут отсутствовать.")
+                Text(L10n.string("Главное для записи еды: название блюда, дата, калории и тип приёма пищи. Белок очень желателен, вес порции тоже полезен, но они могут отсутствовать."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
-                Text("Если `mealType` нет, FoodLens попробует определить его по времени. Если `proteinG`, `carbsG` или `fatG` нет, они будут импортированы как `0`. Если `weightGrams` нет, запись просто сохранится без веса.")
+                Text(L10n.string("Если `mealType` нет, FoodLens попробует определить его по времени. Если `proteinG`, `carbsG` или `fatG` нет, они будут импортированы как `0`. Если `weightGrams` нет, запись просто сохранится без веса."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
-                Text("Текущий вес и вода не обязательны: если их нет в старом приложении, просто не добавляйте `weightLogs` и `waterLogs`.")
+                Text(L10n.string("Текущий вес и вода не обязательны: если их нет в старом приложении, просто не добавляйте `weightLogs` и `waterLogs`."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
             }
@@ -138,11 +138,11 @@ struct DataTransferView: View {
         CardView {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("Prompt для AI chat")
+                    Text(L10n.string("Prompt для AI chat"))
                         .font(.headline)
                     Spacer()
-                    Button("Скопировать") {
-                        copyToPasteboard(LegacyImportService.aiChatPrompt, message: "Prompt скопирован.")
+                    Button(L10n.string("Скопировать")) {
+                        copyToPasteboard(LegacyImportService.aiChatPrompt, message: L10n.string("Prompt скопирован."))
                     }
                     .font(.footnote.weight(.semibold))
                 }
@@ -159,11 +159,11 @@ struct DataTransferView: View {
         CardView {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("Пример CSV")
+                    Text(L10n.string("Пример CSV"))
                         .font(.headline)
                     Spacer()
-                    Button("Скопировать") {
-                        copyToPasteboard(LegacyImportService.exampleCSV, message: "Пример CSV скопирован.")
+                    Button(L10n.string("Скопировать")) {
+                        copyToPasteboard(LegacyImportService.exampleCSV, message: L10n.string("Пример CSV скопирован."))
                     }
                     .font(.footnote.weight(.semibold))
                 }
@@ -179,9 +179,9 @@ struct DataTransferView: View {
     private var importCard: some View {
         CardView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Импорт файла")
+                Text(L10n.string("Импорт файла"))
                     .font(.headline)
-                Text("Лучше всего подходит `.csv`. Старый `.json` формат тоже поддерживается. Если в файле будут дубликаты уже импортированных записей, они будут пропущены.")
+                Text(L10n.string("Лучше всего подходит `.csv`. Старый `.json` формат тоже поддерживается. Если в файле будут дубликаты уже импортированных записей, они будут пропущены."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
 
@@ -190,7 +190,7 @@ struct DataTransferView: View {
                     importErrorMessage = nil
                     showingFileImporter = true
                 } label: {
-                    Text("Выбрать файл для импорта")
+                    Text(L10n.string("Выбрать файл для импорта"))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(PrimaryButtonStyle())
@@ -201,9 +201,9 @@ struct DataTransferView: View {
     private var exportCard: some View {
         CardView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Экспорт моих данных")
+                Text(L10n.string("Экспорт моих данных"))
                     .font(.headline)
-                Text("Можно выгрузить текущий дневник, историю веса и воду в CSV. Такой файл потом удобно хранить как резервную копию или использовать для переноса.")
+                Text(L10n.string("Можно выгрузить текущий дневник, историю веса и воду в CSV. Такой файл потом удобно хранить как резервную копию или использовать для переноса."))
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
 
@@ -219,7 +219,7 @@ struct DataTransferView: View {
                     )
                     showingFileExporter = true
                 } label: {
-                    Text("Экспортировать в CSV")
+                    Text(L10n.string("Экспортировать в CSV"))
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(PrimaryButtonStyle())
@@ -262,7 +262,7 @@ struct DataTransferView: View {
             guard let url = urls.first else { return }
             importFile(from: url)
         case .failure:
-            importErrorMessage = "Не удалось открыть файл для импорта."
+            importErrorMessage = L10n.string("Не удалось открыть файл для импорта.")
         }
     }
 
@@ -285,31 +285,31 @@ struct DataTransferView: View {
         } catch let error as LegacyImportService.ImportError {
             importErrorMessage = error.localizedDescription
         } catch {
-            importErrorMessage = "Не удалось прочитать файл или разобрать его содержимое."
+            importErrorMessage = L10n.string("Не удалось прочитать файл или разобрать его содержимое.")
         }
     }
 
     private func handleExport(_ result: Result<URL, Error>) {
         switch result {
         case .success:
-            exportSuccessMessage = "CSV успешно подготовлен и сохранён."
+            exportSuccessMessage = L10n.string("CSV успешно подготовлен и сохранён.")
         case .failure:
-            exportErrorMessage = "Не удалось сохранить CSV-файл."
+            exportErrorMessage = L10n.string("Не удалось сохранить CSV-файл.")
         }
     }
 
     private func importSummary(sourceApp: String?, report: FoodStore.ImportReport) -> String {
         let sourcePart: String
         if let sourceApp, !sourceApp.isEmpty {
-            sourcePart = "Источник: \(sourceApp). "
+            sourcePart = L10n.string("Источник: %@. ", "\(sourceApp)")
         } else {
             sourcePart = ""
         }
 
         return sourcePart +
-        "Добавлено записей еды: \(report.addedEntries), пропущено дубликатов: \(report.skippedEntries). " +
-        "Добавлено записей веса: \(report.addedWeightLogs), пропущено дубликатов: \(report.skippedWeightLogs). " +
-        "Обновлено дней с водой: \(report.updatedWaterDays)."
+        L10n.string("Добавлено записей еды: %@, пропущено дубликатов: %@. ", "\(report.addedEntries)", "\(report.skippedEntries)") +
+        L10n.string("Добавлено записей веса: %@, пропущено дубликатов: %@. ", "\(report.addedWeightLogs)", "\(report.skippedWeightLogs)") +
+        L10n.string("Обновлено дней с водой: %@.", "\(report.updatedWaterDays)")
     }
 
     private var exportFileName: String {

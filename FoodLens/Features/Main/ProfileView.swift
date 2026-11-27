@@ -35,9 +35,9 @@ struct ProfileView: View {
                         if let plan = currentPlan, let targetWeight = profile.goalTargetWeightKg, let projection = plan.projection {
                             CardView {
                                 VStack(alignment: .leading, spacing: 8) {
-                                    Text("Прогноз по цели")
+                                    Text(L10n.string("Прогноз по цели"))
                                         .font(.headline)
-                                    Text("При \(Int(plan.caloriesKcal)) ккал/день цель \(formattedWeight(targetWeight)) ориентировочно достигается к \(longDate(projection.estimatedDate)).")
+                                    Text(L10n.string("При %@ ккал/день цель %@ ориентировочно достигается к %@.", "\(Int(plan.caloriesKcal))", "\(formattedWeight(targetWeight))", "\(longDate(projection.estimatedDate))"))
                                         .font(.footnote)
                                         .foregroundStyle(DesignTokens.textSecondary)
                                 }
@@ -47,12 +47,12 @@ struct ProfileView: View {
                         NavigationLink {
                             EditProfileView(profile: profile)
                         } label: {
-                            Text("Изменить параметры и цель")
+                            Text(L10n.string("Изменить параметры и цель"))
                         }
                         .buttonStyle(PrimaryButtonStyle())
                     } else {
                         CardView {
-                            Text("Профиль ещё не создан.")
+                            Text(L10n.string("Профиль ещё не создан."))
                                 .foregroundStyle(DesignTokens.textSecondary)
                         }
                     }
@@ -61,7 +61,7 @@ struct ProfileView: View {
                         SettingsView()
                     } label: {
                         HStack {
-                            Text("Фото-анализ и приватность")
+                            Text(L10n.string("Настройки приложения"))
                             Spacer()
                             Image(systemName: "chevron.right")
                                 .foregroundStyle(.secondary)
@@ -85,8 +85,8 @@ struct ProfileView: View {
                     } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Перенос данных")
-                                Text("Импорт истории из другого приложения через CSV")
+                                Text(L10n.string("Перенос данных"))
+                                Text(L10n.string("Импорт истории из другого приложения через CSV"))
                                     .font(.caption)
                                     .foregroundStyle(DesignTokens.textSecondary)
                             }
@@ -110,13 +110,13 @@ struct ProfileView: View {
 
                     CardView {
                         VStack(alignment: .center, spacing: 8) {
-                            Text("О приложении")
+                            Text(L10n.string("О приложении"))
                                 .font(.headline)
-                            Text("Dmytro Yatkolenko for personal use with my love Sofiia \(Text(Image(systemName: "heart.fill")).foregroundStyle(.red))")
+                            Text("Dmytro Yatkolenko")
                             .font(.footnote)
                             .foregroundStyle(DesignTokens.textSecondary)
                             .multilineTextAlignment(.center)
-                            Text("Версия \(appVersion)")
+                            Text(L10n.string("Версия %@", "\(appVersion)"))
                                 .font(.footnote)
                                 .foregroundStyle(DesignTokens.textSecondary)
                         }
@@ -127,30 +127,30 @@ struct ProfileView: View {
                 .padding(.bottom, 32)
             }
             .background(DesignTokens.background)
-            .navigationTitle("Профиль")
+            .navigationTitle(L10n.string("Профиль"))
         }
     }
 
     private func profileSummaryCard(_ profile: UserProfile) -> some View {
         CardView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Параметры")
+                Text(L10n.string("Параметры"))
                     .font(.headline)
 
-                row("Цель", profile.goal.title)
+                row(L10n.string("Цель"), profile.goal.title)
                 if let targetWeight = profile.goalTargetWeightKg, profile.goal == .lose {
-                    row("Цель по весу", formattedWeight(targetWeight))
+                    row(L10n.string("Цель по весу"), formattedWeight(targetWeight))
                 }
-                row("Вес", formattedWeight(profile.weightKg))
-                row("Активность", profile.activity.title)
-                row("Ккал/день", "\(Int(profile.targetCaloriesKcalPerDay))")
-                row("Белок", "\(Int(profile.targetProteinGPerDay)) г")
-                row("Углеводы", "\(Int(profile.targetCarbsGPerDay)) г")
-                row("Жиры", "\(Int(profile.targetFatGPerDay)) г")
+                row(L10n.string("Вес"), formattedWeight(profile.weightKg))
+                row(L10n.string("Активность"), profile.activity.title)
+                row(L10n.string("Ккал/день"), "\(Int(profile.targetCaloriesKcalPerDay))")
+                row(L10n.string("Белок"), L10n.string("%@ г", "\(Int(profile.targetProteinGPerDay))"))
+                row(L10n.string("Углеводы"), L10n.string("%@ г", "\(Int(profile.targetCarbsGPerDay))"))
+                row(L10n.string("Жиры"), L10n.string("%@ г", "\(Int(profile.targetFatGPerDay))"))
 
-                if let summary = profile.aiPlanSummary, !summary.isEmpty {
+                if let summary = currentPlan?.summary, !summary.isEmpty {
                     Divider().padding(.top, 4)
-                    Text("Как рассчитан план")
+                    Text(L10n.string("Как рассчитан план"))
                         .font(.headline)
                         .padding(.top, 4)
                     Text(summary)
@@ -172,14 +172,14 @@ struct ProfileView: View {
 
     private func formattedWeight(_ value: Double) -> String {
         if value.truncatingRemainder(dividingBy: 1) == 0 {
-            return String(format: "%.0f кг", value)
+            return String(format: L10n.string("%.0f кг"), value)
         }
-        return String(format: "%.1f кг", value)
+        return String(format: L10n.string("%.1f кг"), value)
     }
 
     private func longDate(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.locale = L10n.locale
         formatter.dateStyle = .long
         return formatter.string(from: date)
     }

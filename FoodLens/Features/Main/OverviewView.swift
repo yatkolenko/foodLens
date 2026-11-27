@@ -76,30 +76,30 @@ struct OverviewView: View {
                     }
                 } else {
                     ContentUnavailableView(
-                        "Профиль сброшен",
+                        L10n.string("Профиль сброшен"),
                         systemImage: "person.crop.circle.badge.xmark",
-                        description: Text("Возвращаемся к настройке профиля.")
+                        description: Text(L10n.string("Возвращаемся к настройке профиля."))
                     )
                     .padding(.horizontal, 16)
                 }
             }
             .background(DesignTokens.background)
-            .navigationTitle("Обзор")
+            .navigationTitle(L10n.string("Обзор"))
             .confirmationDialog(
-                "Удалить запись?",
+                L10n.string("Удалить запись?"),
                 isPresented: isShowingEntryDeletionDialog,
                 titleVisibility: .visible,
                 presenting: entryPendingDeletion
             ) { entry in
-                Button("Удалить", role: .destructive) {
+                Button(L10n.string("Удалить"), role: .destructive) {
                     store.deleteEntry(id: entry.id)
                     entryPendingDeletion = nil
                 }
-                Button("Отмена", role: .cancel) {
+                Button(L10n.string("Отмена"), role: .cancel) {
                     entryPendingDeletion = nil
                 }
             } message: { entry in
-                Text("«\(entry.analysis.foodName)» будет удалено из дневника.")
+                Text(L10n.string("«%@» будет удалено из дневника.", "\(entry.analysis.foodName)"))
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -159,7 +159,7 @@ struct OverviewView: View {
     private var customDateCard: some View {
         CardView {
             HStack(spacing: 12) {
-                Label("Выбранный день", systemImage: "calendar")
+                Label(L10n.string("Выбранный день"), systemImage: "calendar")
                     .font(.headline)
                     .foregroundStyle(DesignTokens.textPrimary)
                     .labelStyle(.titleAndIcon)
@@ -167,14 +167,14 @@ struct OverviewView: View {
                 Spacer(minLength: 8)
 
                 DatePicker(
-                    "Дата",
+                    L10n.string("Дата"),
                     selection: selectedDayBinding,
                     in: ...Date(),
                     displayedComponents: .date
                 )
                 .labelsHidden()
                 .datePickerStyle(.compact)
-                .environment(\.locale, Locale(identifier: "ru_RU"))
+                .environment(\.locale, L10n.locale)
             }
         }
     }
@@ -188,7 +188,7 @@ struct OverviewView: View {
         return CardView {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
-                    Text("Итоги дня")
+                    Text(L10n.string("Итоги дня"))
                         .font(.headline)
                     Spacer()
                     Text(shortDate(selectedDay))
@@ -197,10 +197,10 @@ struct OverviewView: View {
                 }
 
                 LazyVGrid(columns: columns, spacing: 10) {
-                    summaryTile(title: "Калории", used: totals.kcal, target: profile.targetCaloriesKcalPerDay, unit: "ккал")
-                    summaryTile(title: "Белок", used: totals.protein, target: profile.targetProteinGPerDay, unit: "г")
-                    summaryTile(title: "Углеводы", used: totals.carbs, target: profile.targetCarbsGPerDay, unit: "г")
-                    summaryTile(title: "Жиры", used: totals.fat, target: profile.targetFatGPerDay, unit: "г")
+                    summaryTile(title: L10n.string("Калории"), used: totals.kcal, target: profile.targetCaloriesKcalPerDay, unit: L10n.string("ккал"))
+                    summaryTile(title: L10n.string("Белок"), used: totals.protein, target: profile.targetProteinGPerDay, unit: L10n.string("г"))
+                    summaryTile(title: L10n.string("Углеводы"), used: totals.carbs, target: profile.targetCarbsGPerDay, unit: L10n.string("г"))
+                    summaryTile(title: L10n.string("Жиры"), used: totals.fat, target: profile.targetFatGPerDay, unit: L10n.string("г"))
                 }
             }
         }
@@ -227,8 +227,8 @@ struct OverviewView: View {
 
             Text(
                 remaining >= 0
-                ? "Осталось \(Int(remaining.rounded(.down))) \(unit)"
-                : "Перебор \(Int(abs(remaining).rounded(.up))) \(unit)"
+                ? L10n.string("Осталось %@ %@", "\(Int(remaining.rounded(.down)))", "\(unit)")
+                : L10n.string("Перебор %@ %@", "\(Int(abs(remaining).rounded(.up)))", "\(unit)")
             )
             .font(.caption)
             .foregroundStyle(remaining >= 0 ? DesignTokens.textSecondary : .orange)
@@ -285,7 +285,7 @@ struct OverviewView: View {
     private var rationSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Рацион")
+                Text(L10n.string("Рацион"))
                     .font(.title3.bold())
                 Spacer()
             }
@@ -329,11 +329,11 @@ struct OverviewView: View {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(entry.analysis.foodName)
                                         .font(.subheadline.weight(.medium))
-                                    Text("\(Int(entry.analysis.caloriesKcal)) ккал · Б \(Int(entry.analysis.proteinG)) · У \(Int(entry.analysis.carbsG)) · Ж \(Int(entry.analysis.fatG))")
+                                    Text(L10n.string("%@ ккал · Б %@ · У %@ · Ж %@", "\(Int(entry.analysis.caloriesKcal))", "\(Int(entry.analysis.proteinG))", "\(Int(entry.analysis.carbsG))", "\(Int(entry.analysis.fatG))"))
                                         .font(.caption)
                                         .foregroundStyle(DesignTokens.textSecondary)
                                     if let weight = entry.weightGrams {
-                                        Text("Порция: \(formattedWeight(weight)) г")
+                                        Text(L10n.string("Порция: %@ г", "\(formattedWeight(weight))"))
                                             .font(.caption2)
                                             .foregroundStyle(DesignTokens.textSecondary)
                                     }
@@ -357,14 +357,14 @@ struct OverviewView: View {
                             Button(role: .destructive) {
                                 entryPendingDeletion = entry
                             } label: {
-                                Label("Удалить", systemImage: "trash")
+                                Label(L10n.string("Удалить"), systemImage: "trash")
                             }
                         }
                         .contextMenu {
                             Button(role: .destructive) {
                                 entryPendingDeletion = entry
                             } label: {
-                                Label("Удалить", systemImage: "trash")
+                                Label(L10n.string("Удалить"), systemImage: "trash")
                             }
                         }
 
@@ -392,7 +392,7 @@ struct OverviewView: View {
                 HStack {
                     Image(systemName: "drop.fill")
                         .foregroundStyle(.blue)
-                    Text("Вода")
+                    Text(L10n.string("Вода"))
                         .font(.headline)
                     Spacer()
                     HStack(spacing: 12) {
@@ -412,7 +412,7 @@ struct OverviewView: View {
                 }
                 let w = store.waterLiters(on: selectedDay)
                 let goal = profile.targetWaterLitersPerDay
-                Text(String(format: "%.1f л из %.1f л", w, goal))
+                Text(String(format: L10n.string("%.1f л из %.1f л"), w, goal))
                     .font(.subheadline)
                     .foregroundStyle(DesignTokens.textSecondary)
                 ProgressView(value: min(w, goal), total: max(goal, 0.1))
@@ -423,21 +423,21 @@ struct OverviewView: View {
 
     private func weekdayShort(_ d: Date) -> String {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "ru_RU")
+        f.locale = L10n.locale
         f.dateFormat = "EE"
         return String(f.string(from: d).prefix(2)).uppercased()
     }
 
     private func shortDate(_ d: Date) -> String {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "ru_RU")
-        f.dateFormat = "d.MM"
+        f.locale = L10n.locale
+        f.setLocalizedDateFormatFromTemplate("dMM")
         return f.string(from: d)
     }
 
     private func entryTime(_ d: Date) -> String {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "ru_RU")
+        f.locale = L10n.locale
         f.dateFormat = "HH:mm"
         return f.string(from: d)
     }

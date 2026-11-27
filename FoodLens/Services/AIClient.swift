@@ -38,15 +38,15 @@ final class AIClient {
             case .missingConfiguration(let message):
                 return message
             case .missingFoodInput:
-                return "Добавьте фото, описание блюда или оба варианта вместе."
+                return L10n.errorString("Добавьте фото, описание блюда или оба варианта вместе.")
             case .invalidImageData:
-                return "Не удалось подготовить изображение для отправки."
+                return L10n.errorString("Не удалось подготовить изображение для отправки.")
             case .invalidResponse:
-                return "Сервис ИИ вернул неожиданный ответ."
+                return L10n.errorString("Сервис ИИ вернул неожиданный ответ.")
             case .apiError(let message):
                 return message
             case .decodingError:
-                return "Не удалось разобрать структурированный ответ ИИ."
+                return L10n.errorString("Не удалось разобрать структурированный ответ ИИ.")
             }
         }
     }
@@ -62,6 +62,7 @@ final class AIClient {
         portionDescription: String?,
         mealContextDate: Date? = nil
     ) async throws -> MealAnalysisResult {
+        let outputLanguage = L10n.language
         let normalizedUserText = userText?.trimmingCharacters(in: .whitespacesAndNewlines)
         let normalizedPortionDescription = portionDescription?.trimmingCharacters(in: .whitespacesAndNewlines)
         let hasTextInput = !(normalizedUserText?.isEmpty ?? true) || !(normalizedPortionDescription?.isEmpty ?? true)
@@ -208,14 +209,14 @@ final class AIClient {
         Если в тексте перечислено несколько продуктов, в items должна быть отдельная строка на каждый понятный продукт или напиток.
         Текст мог прийти из диктовки. Исправляй очевидные ошибки распознавания названий еды и брендов по контексту: Skyr, скайр, скир, skier, sky, scare — это обычно кисломолочный продукт Skyr.
         Названия брендов можно оставлять латиницей, например Skyr.
-        Поле quantityDescription пиши по-русски и кратко: например «200 г», «3 шт», «2 ст. л.», «330 мл».
+        Поле quantityDescription пиши кратко, на выбранном языке интерфейса, с единицами измерения.
         В name указывай только конкретный продукт или блюдо без лишней воды.
         Сумма caloriesKcal, proteinG, carbsG и fatG по items должна быть максимально близка к общему итогу.
-        Все текстовые поля ответа обязательно верни на русском языке.
+        \(outputLanguage.aiOutputInstruction)
         Поле inferredMealType верни одним из rawValue: \(MealType.rationOrder.map(\.rawValue).joined(separator: ", ")).
-        Поле foodName должно быть кратким и естественным русским названием блюда или приёма пищи.
+        Поле foodName должно быть кратким и естественным названием блюда или приёма пищи на выбранном языке интерфейса.
         Если приём пищи состоит из нескольких продуктов, foodName должен отражать весь состав, а не только самое заметное блюдо на фото.
-        Поле assumptions тоже пиши только по-русски.
+        Поле assumptions тоже пиши на выбранном языке интерфейса.
         В assumptions коротко перечисли, какие дополнительные позиции из текста были включены в расчёт, если они не видны на фото, и на чём основаны оценки порций.
         \(weightPart)
         \(portionPart)
@@ -291,6 +292,7 @@ final class AIClient {
     }
 
     func analyzeNutritionDay(_ input: DayNutritionAnalysisInput) async throws -> DailyNutritionAdvice {
+        let outputLanguage = L10n.language
         let dayKey = Calendar.current.dayKey(for: input.day)
         let dayTitle = formattedMealContextDate(input.day)
         let entriesText: String
@@ -324,7 +326,8 @@ final class AIClient {
 
         let prompt = """
         Ты — спокойный нутриционист в приложении дневника питания.
-        Проанализируй один день питания пользователя и дай короткий практичный совет на русском языке.
+        Проанализируй один день питания пользователя и дай короткий практичный совет.
+        \(outputLanguage.aiOutputInstruction)
         Не ставь диагнозы и не используй медицинские обещания.
         Пиши конкретно: что было хорошо, что стоит улучшить, и один понятный следующий шаг.
         Ответ должен быть мягким, без осуждения.
@@ -369,7 +372,8 @@ final class AIClient {
                 summary: decoded.summary,
                 positives: Array(decoded.positives.prefix(3)),
                 improvements: Array(decoded.improvements.prefix(3)),
-                nextStep: decoded.nextStep
+                nextStep: decoded.nextStep,
+                languageCode: outputLanguage.rawValue
             )
         } catch {
             throw AIClientError.decodingError
@@ -492,10 +496,10 @@ final class AIClient {
             || normalized.contains("429")
             || normalized.contains("503") {
             if attemptedRoutesCount > 1 {
-                return "Основной сервис распознавания сейчас недоступен или упёрся в лимиты. Приложение попробовало все настроенные резервные варианты, но они тоже не ответили. Попробуйте ещё раз чуть позже или заполните запись вручную."
+                return L10n.string("Основной сервис распознавания сейчас недоступен или упёрся в лимиты. Приложение попробовало все настроенные резервные варианты, но они тоже не ответили. Попробуйте ещё раз чуть позже или заполните запись вручную.")
             }
 
-            return "Сервис распознавания сейчас недоступен или упёрся в лимиты. Попробуйте ещё раз чуть позже или заполните запись вручную."
+            return L10n.string("Сервис распознавания сейчас недоступен или упёрся в лимиты. Попробуйте ещё раз чуть позже или заполните запись вручную.")
         }
 
         if normalized.contains("api key not valid")
@@ -505,10 +509,10 @@ final class AIClient {
             || normalized.contains("forbidden")
             || normalized.contains("401")
             || normalized.contains("403") {
-            return "Не удалось авторизоваться в сервисе распознавания. Проверьте ключ и настройки в AppConfig.env."
+            return L10n.string("Не удалось авторизоваться в сервисе распознавания. Проверьте ключ и настройки в AppConfig.env.")
         }
 
-        return message
+        return L10n.string("Не удалось выполнить запрос к сервису ИИ. Попробуйте ещё раз.")
     }
 
     private func sendRequest(
@@ -652,7 +656,7 @@ final class AIClient {
         let root = try decodeGeminiResponse(data: data)
 
         if let blockReason = root.promptFeedback?.blockReason, !blockReason.isEmpty {
-            throw AIClientError.apiError("Gemini заблокировал запрос: \(blockReason)")
+            throw AIClientError.apiError(L10n.string("Gemini заблокировал запрос: %@", "\(blockReason)"))
         }
 
         let text = root.candidates?
@@ -804,7 +808,7 @@ final class AIClient {
             }
         }
 
-        return String(data: data, encoding: .utf8) ?? "Неизвестная ошибка AI API."
+        return String(data: data, encoding: .utf8) ?? L10n.string("Неизвестная ошибка AI API.")
     }
 
     private struct OpenAIChatCompletionResponse: Decodable {
@@ -936,7 +940,7 @@ final class AIClient {
 
     private func formattedMealContextDate(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.locale = L10n.locale
         formatter.dateFormat = "d MMMM yyyy, HH:mm"
         return formatter.string(from: date)
     }

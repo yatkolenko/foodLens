@@ -234,24 +234,24 @@ enum GoalsCalculator {
         projection: GoalProjection?,
         isCustomCalories: Bool
     ) -> String {
-        let base = "Базовый обмен рассчитан по формуле Миффлина-Сан Жеора: около \(Int(bmr.rounded())) ккал. С учётом активности \"\(activity.title.lowercased())\" поддержание веса оценивается примерно в \(Int(maintenance.rounded())) ккал."
+        let base = L10n.string("Базовый обмен рассчитан по формуле Миффлина-Сан Жеора: около %@ ккал. С учётом активности \"%@\" поддержание веса оценивается примерно в %@ ккал.", "\(Int(bmr.rounded()))", "\(activity.title.lowercased())", "\(Int(maintenance.rounded()))")
 
         switch goal {
         case .lose:
             let caloriesText = isCustomCalories
-                ? " Вы вручную выбрали \(Int(calories.rounded())) ккал в день."
-                : " Для похудения заложен умеренный дефицит, поэтому стартовый план составляет \(Int(calories.rounded())) ккал в день."
+                ? L10n.string(" Вы вручную выбрали %@ ккал в день.", "\(Int(calories.rounded()))")
+                : L10n.string(" Для похудения заложен умеренный дефицит, поэтому стартовый план составляет %@ ккал в день.", "\(Int(calories.rounded()))")
             if let projection {
-                return base + caloriesText + " Это даёт ориентировочный темп около \(String(format: "%.2f", projection.weeklyWeightChangeKg)) кг в неделю."
+                return base + caloriesText + L10n.string(" Это даёт ориентировочный темп около %@ кг в неделю.", "\(String(format: "%.2f", projection.weeklyWeightChangeKg))")
             }
             return base + caloriesText
         case .maintain:
-            return base + " План держится близко к уровню поддержки веса и помогает удерживать текущую форму."
+            return base + L10n.string(" План держится близко к уровню поддержки веса и помогает удерживать текущую форму.")
         case .gain:
             if let projection {
-                return base + " Для набора массы добавлен умеренный профицит калорий. Это даёт ориентировочный темп около \(String(format: "%.2f", projection.weeklyWeightChangeKg)) кг в неделю."
+                return base + L10n.string(" Для набора массы добавлен умеренный профицит калорий. Это даёт ориентировочный темп около %@ кг в неделю.", "\(String(format: "%.2f", projection.weeklyWeightChangeKg))")
             }
-            return base + " Для набора массы добавлен умеренный профицит калорий, чтобы рост шёл без слишком резкого набора жира."
+            return base + L10n.string(" Для набора массы добавлен умеренный профицит калорий, чтобы рост шёл без слишком резкого набора жира.")
         }
     }
 }

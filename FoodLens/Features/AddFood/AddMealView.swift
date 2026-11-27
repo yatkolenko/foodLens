@@ -96,22 +96,22 @@ struct AddMealView: View {
     private var analysisButtonTitle: String {
         switch (selectedImage != nil, normalizedAnalysisUserText != nil || normalizedPortionDescription != nil) {
         case (true, true):
-            return "Проанализировать фото и описание"
+            return L10n.string("Проанализировать фото и описание")
         case (true, false):
-            return "Проанализировать фото"
+            return L10n.string("Проанализировать фото")
         case (false, true):
-            return "Проанализировать описание"
+            return L10n.string("Проанализировать описание")
         default:
-            return "Проанализировать"
+            return L10n.string("Проанализировать")
         }
     }
 
     private var screenTitle: String {
-        isEditing ? "Редактировать запись" : "Новая запись"
+        isEditing ? L10n.string("Редактировать запись") : L10n.string("Новая запись")
     }
 
     private var saveButtonTitle: String {
-        isEditing ? "Сохранить изменения" : "Сохранить в дневник"
+        isEditing ? L10n.string("Сохранить изменения") : L10n.string("Сохранить в дневник")
     }
 
     private var isEditing: Bool {
@@ -160,7 +160,7 @@ struct AddMealView: View {
                     Button {
                         startManualEntry()
                     } label: {
-                        Text("Заполнить вручную без распознавания")
+                        Text(L10n.string("Заполнить вручную без распознавания"))
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
@@ -181,7 +181,7 @@ struct AddMealView: View {
                     } label: {
                         Image(systemName: "trash")
                     }
-                    .accessibilityLabel("Удалить запись")
+                    .accessibilityLabel(L10n.string("Удалить запись"))
                 }
             }
         }
@@ -211,16 +211,16 @@ struct AddMealView: View {
             }
         }
         .confirmationDialog(
-            "Удалить запись?",
+            L10n.string("Удалить запись?"),
             isPresented: $showingDeleteConfirmation,
             titleVisibility: .visible
         ) {
-            Button("Удалить", role: .destructive) {
+            Button(L10n.string("Удалить"), role: .destructive) {
                 deleteEntry()
             }
-            Button("Отмена", role: .cancel) {}
+            Button(L10n.string("Отмена"), role: .cancel) {}
         } message: {
-            Text("Запись будет удалена из дневника за выбранный день.")
+            Text(L10n.string("Запись будет удалена из дневника за выбранный день."))
         }
         .fullScreenCover(isPresented: $showingCameraPicker) {
             ImagePickerSheet(image: $selectedImage, sourceType: .camera) {
@@ -252,12 +252,12 @@ struct AddMealView: View {
                     metaIcon("calendar")
 
                     DatePicker(
-                        "Дата",
+                        L10n.string("Дата"),
                         selection: mealDayBinding,
                         in: ...Date(),
                         displayedComponents: .date
                     )
-                    .environment(\.locale, Locale(identifier: "ru_RU"))
+                    .environment(\.locale, L10n.locale)
                 }
 
                 Divider()
@@ -265,7 +265,7 @@ struct AddMealView: View {
                 HStack(spacing: 12) {
                     metaIcon(mealType.systemImage)
 
-                    Picker("Приём пищи", selection: $mealType) {
+                    Picker(L10n.string("Приём пищи"), selection: $mealType) {
                         ForEach(MealType.rationOrder) { value in
                             Text(value.title).tag(value)
                         }
@@ -281,7 +281,7 @@ struct AddMealView: View {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Что съели")
+                        Text(L10n.string("Что съели"))
                             .font(.headline)
                         Text(composerStatusText)
                             .font(.caption)
@@ -307,7 +307,7 @@ struct AddMealView: View {
                 }
 
                 FloatingLabelTextField(
-                    title: "Описание блюда",
+                    title: L10n.string("Описание блюда"),
                     text: $userText,
                     axis: .vertical,
                     lineLimit: 4,
@@ -318,7 +318,7 @@ struct AddMealView: View {
 
                 HStack(alignment: .top, spacing: 10) {
                     FloatingLabelTextField(
-                        title: "Вес (г)",
+                        title: L10n.string("Вес (г)"),
                         text: $weightGramsText,
                         keyboardType: .decimalPad,
                         textInputAutocapitalization: .never,
@@ -326,7 +326,7 @@ struct AddMealView: View {
                     )
 
                     FloatingLabelTextField(
-                        title: "Уточнение",
+                        title: L10n.string("Уточнение"),
                         text: $portionDescription,
                         axis: .vertical,
                         lineLimit: 2,
@@ -353,7 +353,7 @@ struct AddMealView: View {
                     showingPhotoOptions.toggle()
                 }
             } label: {
-                Label(selectedImage == nil ? "Добавить фото" : "Заменить фото", systemImage: "camera.fill")
+                Label(selectedImage == nil ? L10n.string("Добавить фото") : L10n.string("Заменить фото"), systemImage: "camera.fill")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(PrimaryButtonStyle())
@@ -364,13 +364,13 @@ struct AddMealView: View {
     private var photoSourcePicker: some View {
         HStack(spacing: 10) {
             if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                sourceButton(title: "Камера", icon: "camera.fill") {
+                sourceButton(title: L10n.string("Камера"), icon: "camera.fill") {
                     showingPhotoOptions = false
                     showingCameraPicker = true
                 }
             }
 
-            sourceButton(title: "Галерея", icon: "photo.on.rectangle.angled") {
+            sourceButton(title: L10n.string("Галерея"), icon: "photo.on.rectangle.angled") {
                 showingPhotoOptions = false
                 showingLibraryPicker = true
             }
@@ -435,52 +435,52 @@ struct AddMealView: View {
 
     private var composerStatusText: String {
         if speechTranscriber.isRecording {
-            return "Говорите свободно"
+            return L10n.string("Говорите свободно")
         }
         if selectedImage != nil && hasTextInput {
-            return "Фото и описание"
+            return L10n.string("Фото и описание")
         }
         if selectedImage != nil {
-            return "Фото готово"
+            return L10n.string("Фото готово")
         }
         if hasTextInput {
-            return "Описание готово"
+            return L10n.string("Описание готово")
         }
-        return "Описание, фото или оба варианта"
+        return L10n.string("Описание, фото или оба варианта")
     }
 
     private var voiceInputHint: String {
         if speechTranscriber.isRecording {
-            return "Идёт диктовка. Говорите свободно, текст будет подставляться в описание."
+            return L10n.string("Идёт диктовка. Говорите свободно, текст будет подставляться в описание.")
         }
 
         if !speechTranscriber.isSupported {
-            return "Системная диктовка недоступна на этом устройстве."
+            return L10n.string("Системная диктовка недоступна на этом устройстве.")
         }
 
         if !speechTranscriber.isRecognizerAvailable {
-            return "Системное распознавание речи сейчас недоступно."
+            return L10n.string("Системное распознавание речи сейчас недоступно.")
         }
 
-        return "Можно не печатать вручную: нажмите на микрофон и надиктуйте состав блюда."
+        return L10n.string("Можно не печатать вручную: нажмите на микрофон и надиктуйте состав блюда.")
     }
 
     private var resultEditorCard: some View {
         CardView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Данные блюда")
+                Text(L10n.string("Данные блюда"))
                     .font(.headline)
                 Text(editorHelperText)
                     .font(.footnote)
                     .foregroundStyle(DesignTokens.textSecondary)
 
                 FloatingLabelTextField(
-                    title: "Название блюда",
+                    title: L10n.string("Название блюда"),
                     text: $editableFoodName
                 )
 
                 FloatingLabelTextField(
-                    title: "Калории (ккал)",
+                    title: L10n.string("Калории (ккал)"),
                     text: $editableCaloriesText,
                     keyboardType: .decimalPad,
                     textInputAutocapitalization: .never,
@@ -488,7 +488,7 @@ struct AddMealView: View {
                 )
 
                 FloatingLabelTextField(
-                    title: "Белки (г)",
+                    title: L10n.string("Белки (г)"),
                     text: $editableProteinText,
                     keyboardType: .decimalPad,
                     textInputAutocapitalization: .never,
@@ -496,7 +496,7 @@ struct AddMealView: View {
                 )
 
                 FloatingLabelTextField(
-                    title: "Углеводы (г)",
+                    title: L10n.string("Углеводы (г)"),
                     text: $editableCarbsText,
                     keyboardType: .decimalPad,
                     textInputAutocapitalization: .never,
@@ -504,7 +504,7 @@ struct AddMealView: View {
                 )
 
                 FloatingLabelTextField(
-                    title: "Жиры (г)",
+                    title: L10n.string("Жиры (г)"),
                     text: $editableFatText,
                     keyboardType: .decimalPad,
                     textInputAutocapitalization: .never,
@@ -512,7 +512,7 @@ struct AddMealView: View {
                 )
 
                 if let analysisConfidence {
-                    Text("Уверенность распознавания: \(Int(analysisConfidence * 100))%")
+                    Text(L10n.string("Уверенность распознавания: %@%%", "\(Int(analysisConfidence * 100))"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -527,7 +527,7 @@ struct AddMealView: View {
                     Divider().padding(.top, 4)
 
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Разбивка по продуктам")
+                        Text(L10n.string("Разбивка по продуктам"))
                             .font(.subheadline.weight(.semibold))
 
                         ForEach(analysisItems) { item in
@@ -542,7 +542,7 @@ struct AddMealView: View {
                                 }
 
                                 Text(
-                                    "\(integerLikeString(item.caloriesKcal)) ккал · Б \(integerLikeString(item.proteinG)) · У \(integerLikeString(item.carbsG)) · Ж \(integerLikeString(item.fatG))"
+                                    L10n.string("%@ ккал · Б %@ · У %@ · Ж %@", "\(integerLikeString(item.caloriesKcal))", "\(integerLikeString(item.proteinG))", "\(integerLikeString(item.carbsG))", "\(integerLikeString(item.fatG))")
                                 )
                                 .font(.caption)
                                 .foregroundStyle(DesignTokens.textSecondary)
@@ -560,10 +560,10 @@ struct AddMealView: View {
 
     private var editorHelperText: String {
         if analysisConfidence != nil || analysisAssumptions != nil {
-            return "Распознавание заполнило значения автоматически. При необходимости вы можете поправить их вручную перед сохранением."
+            return L10n.string("Распознавание заполнило значения автоматически. При необходимости вы можете поправить их вручную перед сохранением.")
         }
 
-        return "Заполните данные блюда вручную и сохраните запись без распознавания."
+        return L10n.string("Заполните данные блюда вручную и сохраните запись без распознавания.")
     }
 
     private var analyzingOverlay: some View {
@@ -577,11 +577,11 @@ struct AddMealView: View {
                     .tint(DesignTokens.accentGreen)
                     .scaleEffect(1.25)
 
-                Text("Анализируем блюдо")
+                Text(L10n.string("Анализируем блюдо"))
                     .font(.headline.weight(.semibold))
                     .foregroundStyle(DesignTokens.textPrimary)
 
-                Text("Запрос выполняется, ожидаем ответ от ИИ.")
+                Text(L10n.string("Запрос выполняется, ожидаем ответ от ИИ."))
                     .font(.footnote)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(DesignTokens.textSecondary)
@@ -616,7 +616,7 @@ struct AddMealView: View {
         errorMessage = nil
 
         guard selectedImage != nil || hasTextInput else {
-            errorMessage = "Добавьте фото, описание блюда или оба варианта вместе."
+            errorMessage = L10n.string("Добавьте фото, описание блюда или оба варианта вместе.")
             return
         }
 
@@ -637,7 +637,7 @@ struct AddMealView: View {
             } catch let error as AIClient.AIClientError {
                 errorMessage = error.localizedDescription
             } catch {
-                errorMessage = "Ошибка сети."
+                errorMessage = L10n.string("Ошибка сети.")
             }
         }
     }
@@ -666,7 +666,7 @@ struct AddMealView: View {
             } catch let error as SpeechTranscriber.SpeechTranscriberError {
                 errorMessage = error.localizedDescription
             } catch {
-                errorMessage = "Не удалось начать диктовку."
+                errorMessage = L10n.string("Не удалось начать диктовку.")
             }
         }
     }
@@ -705,7 +705,7 @@ struct AddMealView: View {
               let protein = parsedNumber(editableProteinText),
               let carbs = parsedNumber(editableCarbsText),
               let fat = parsedNumber(editableFatText) else {
-            errorMessage = "Проверьте, что название и БЖУ заполнены корректно."
+            errorMessage = L10n.string("Проверьте, что название и БЖУ заполнены корректно.")
             return
         }
 

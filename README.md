@@ -262,6 +262,25 @@ Then in Xcode:
 3. Configure signing if needed.
 4. Build and run.
 
+## App Languages
+
+FoodLens supports Russian and English. Choose a language at the top of the welcome screen,
+or open **Profile → App settings → App language** after onboarding. Changes apply immediately
+and the selection is saved for future launches. Russian remains the default for existing users.
+
+The selection covers the interface, dates, units, plan explanations, import instructions,
+errors, dictation, and newly generated AI responses. Existing meal names, notes, and imported
+data keep their original text. When saved daily advice uses another language, use
+**Analyze day** to generate advice in the selected language.
+
+Translations live in `FoodLens/ru.lproj` and `FoodLens/en.lproj`. Keep format placeholders
+identical in both languages. To validate translation coverage, preferences, meal recognition,
+plan calculations, and CSV compatibility on macOS with Xcode installed, run:
+
+```bash
+python3 Tools/check_localization.py
+```
+
 ## AI Configuration
 
 Edit `FoodLens/AppConfig.env` locally:

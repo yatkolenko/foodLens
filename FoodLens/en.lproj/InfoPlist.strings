@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "FoodLens uses the camera so you can add meal photos to your food diary.";
+"NSMicrophoneUsageDescription" = "FoodLens uses the microphone so you can dictate meal descriptions.";
+"NSPhotoLibraryUsageDescription" = "FoodLens uses photo library access so you can select meal photos for analysis.";
+"NSSpeechRecognitionUsageDescription" = "FoodLens uses speech recognition to turn your meal descriptions into text.";

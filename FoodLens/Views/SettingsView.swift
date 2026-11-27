@@ -9,21 +9,29 @@ struct SettingsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Настройки")
+                    Text(L10n.string("Настройки"))
                         .font(.largeTitle.bold())
-                    Text("Секреты хранятся локально на устройстве.")
+                    Text(L10n.string("Секреты хранятся локально на устройстве."))
                         .foregroundStyle(DesignTokens.textSecondary)
                 }
 
                 CardView {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Искусственный интеллект")
+                        Text(L10n.string("Язык приложения"))
                             .font(.headline)
-                        statusRow("Статус", configuration.isConfigured ? "Настроен" : "Не настроен")
-                        statusRow("Файл", "AppConfig.env")
+                        LanguagePicker()
+                    }
+                }
+
+                CardView {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(L10n.string("Искусственный интеллект"))
+                            .font(.headline)
+                        statusRow(L10n.string("Статус"), configuration.isConfigured ? L10n.string("Настроен") : L10n.string("Не настроен"))
+                        statusRow(L10n.string("Файл"), "AppConfig.env")
                         Text(
                             configuration.isConfigured
-                            ? "Ключ найден. Если захотите сменить сервис распознавания, обновите значения в AppConfig.env и пересоберите приложение."
+                            ? L10n.string("Ключ найден. Если захотите сменить сервис распознавания, обновите значения в AppConfig.env и пересоберите приложение.")
                             : configuration.setupInstructions
                         )
                             .font(.footnote)
@@ -33,9 +41,9 @@ struct SettingsView: View {
 
                 CardView {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Где используется фото-анализ")
+                        Text(L10n.string("Где используется фото-анализ"))
                             .font(.headline)
-                        Text("Фото-анализ сейчас используется для разбора блюда по снимку: название, примерная порция, калории и БЖУ. План питания, пересчёт калорий и прогноз по сроку достижения веса считаются локально по формуле Миффлина-Сан Жеора.")
+                        Text(L10n.string("Фото-анализ сейчас используется для разбора блюда по снимку: название, примерная порция, калории и БЖУ. План питания, пересчёт калорий и прогноз по сроку достижения веса считаются локально по формуле Миффлина-Сан Жеора."))
                             .font(.footnote)
                             .foregroundStyle(DesignTokens.textSecondary)
                     }
@@ -43,9 +51,9 @@ struct SettingsView: View {
 
                 CardView {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Приватность")
+                        Text(L10n.string("Приватность"))
                             .font(.headline)
-                        Text("Данные дневника, вес и вода хранятся на устройстве. При запуске распознавания отправляется только фото блюда и ваши текстовые уточнения к нему.")
+                        Text(L10n.string("Данные дневника, вес и вода хранятся на устройстве. При запуске распознавания отправляется только фото блюда и ваши текстовые уточнения к нему."))
                             .font(.footnote)
                             .foregroundStyle(DesignTokens.textSecondary)
                     }
@@ -57,7 +65,7 @@ struct SettingsView: View {
             .padding(.top, 18)
         }
         .background(DesignTokens.background)
-        .navigationTitle("Настройки")
+        .navigationTitle(L10n.string("Настройки"))
     }
 
     private func statusRow(_ title: String, _ value: String) -> some View {

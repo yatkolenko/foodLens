@@ -8,4 +8,6 @@ struct DailyNutritionAdvice: Codable, Identifiable, Hashable {
     var positives: [String]
     var improvements: [String]
     var nextStep: String
+    // Older saved advice was generated in Russian.
+    var languageCode: String? = nil
 }

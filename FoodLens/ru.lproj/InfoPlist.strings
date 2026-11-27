@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "FoodLens использует камеру, чтобы вы могли добавлять фото блюд в дневник питания.";
+"NSMicrophoneUsageDescription" = "FoodLens использует микрофон, чтобы вы могли надиктовать описание блюда.";
+"NSPhotoLibraryUsageDescription" = "FoodLens использует фотогалерею, чтобы вы могли выбирать фото блюд для дневника питания.";
+"NSSpeechRecognitionUsageDescription" = "FoodLens использует распознавание речи, чтобы превращать вашу диктовку в текст при добавлении еды.";
