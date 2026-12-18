@@ -70,3 +70,11 @@ Run the regression checks on macOS with Xcode installed. They cover translation 
 ```bash
 python3 Tools/check_localization.py
 ```
+
+## Project information
+
+[Contribute](CONTRIBUTING.md) · [Report a vulnerability privately](https://github.com/yatkolenko/foodLens/security/advisories/new) · [Release history](CHANGELOG.md) · [Community guidelines](CODE_OF_CONDUCT.md)
+
+## License
+
+You can build and run the official project for personal, noncommercial use free of charge. To suggest a change, submit a pull request from your fork. Independent redistribution and commercial use require separate permission. Contact [Dmytro Yatkolenko](https://github.com/yatkolenko) for a written commercial agreement before using the project to earn revenue. See the [full terms](LICENSE). Third-party licenses still apply.
