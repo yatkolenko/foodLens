@@ -1,0 +1,36 @@
+name: FoodLens
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: foodlens-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the checkout has no personal configuration
+        run: |
+          test ! -f FoodLens/AppConfig.env
+          if grep -Eq '^[[:space:]]*[A-Z_]+_API_KEY=[^[:space:]]' FoodLens/AppConfig.env.example; then
+            echo "Remove provider credentials from the example."
+            exit 1
+          fi
+      - name: Check translations and run Swift regressions
+        run: python3 Tools/check_localization.py
+      - name: Build without developer credentials
+        run: |
+          xcodebuild -quiet -project FoodLens.xcodeproj -scheme FoodLens \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/Build" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/Build/Build/Products/Debug-iphonesimulator/FoodLens.app"
+          test -d "$app"
+          test ! -f "$app/AppConfig.env"
